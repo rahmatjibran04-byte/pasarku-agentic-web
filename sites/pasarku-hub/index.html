@@ -6,6 +6,7 @@
 <title>PasarKu — Satu Pesan, Tiga Warung</title>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/zero-key-ui.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -61,6 +62,22 @@
 <section id="latest-order" aria-labelledby="latest-order-heading" hidden>
 <h2 id="latest-order-heading">Pesanan terakhir (receipt)</h2>
 <p id="latest-order-text"></p>
+</section>
+
+<section aria-labelledby="zero-key-heading">
+<h2 id="zero-key-heading">Demo tanpa key (deterministik)</h2>
+<p>Tidak punya key LLM? Demo ini tetap jalan: tanpa panggilan model, tanpa key, tanpa request jaringan. Ia memakai fungsi situs yang sama dengan asisten (harga, stok, ongkir), jadi angkanya sama persis.</p>
+<p><strong>Batas jujur:</strong> mode ini tidak menghubungi tiga situs peer — ia memakai salinan data publik mereka di halaman ini. Panggilan peer sungguhan butuh asisten ber-key dan persetujuan Anda di tiap kartu consent.</p>
+<label>Pesan belanja
+<input id="zero-key-message" type="text" size="80" value="Belanja mingguan: 2 kg wortel, 1 kg tomat, 2 loaf roti tawar putih, antar ke Jl. Samarinda No. 5 jam 4 sore, atas nama Budi Santoso.">
+</label>
+<button id="zero-key-run" type="button">Jalankan demo tanpa key</button>
+<ol id="zero-key-steps"></ol>
+<div id="zero-key-summary" hidden>
+<p id="zero-key-summary-text"></p>
+<button id="zero-key-confirm" type="button">Setuju &amp; buat pesanan</button>
+</div>
+<p id="zero-key-status" role="status"></p>
 </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

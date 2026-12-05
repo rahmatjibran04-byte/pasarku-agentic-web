@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "sayur_segar"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

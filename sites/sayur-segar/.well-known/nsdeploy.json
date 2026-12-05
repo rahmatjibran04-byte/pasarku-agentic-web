@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "sayur_segar",
+        "sayur_segar_assistant"
+      ],
+      "front_man": "sayur_segar_assistant",
+      "network": "sayur_segar",
+      "url": "sayur_segar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

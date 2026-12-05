@@ -17,7 +17,7 @@ marketplace. Three independent static agent websites, following the
 |---|---|---|
 | Eval scenarios (`npm run eval`) | **12/12 pass** (8 success + 4 negative) | [eval/RESULTS.md](eval/RESULTS.md) · [eval/results.json](eval/results.json) |
 | Node tests, per action per site (`npm test`) | **106/106 pass** (hub 35, sayur 24, roti 24, kurir 23) | `sites/*/tests/*.test.mjs` |
-| Full order, zero-key, message → receipt | median **0.4 ms** (runs 0.4, 0.4, 0.5 ms) | [eval/RESULTS.md](eval/RESULTS.md) §B2 |
+| Full order, zero-key, message → receipt | median **0.3 ms** (runs 0.4, 0.3, 0.2 ms) | [eval/RESULTS.md](eval/RESULTS.md) §B2 |
 | Receipt totals vs independent oracle (`data/*.json`) | **6/6 match exactly** (0 invented numbers) | [eval/RESULTS.md](eval/RESULTS.md) §B3 |
 | Consent before peer contact | **3/3 peers** labelled + allowed; live network log: **0 requests to peer origins** before consent (45 requests total, 44 to the hub) | [eval/network-log.json](eval/network-log.json) |
 | User key reaching a peer | **0 occurrences** (sentinel fake key in every peer-bound payload; 0 key-like strings in 30 peer-facing files) | [eval/RESULTS.md](eval/RESULTS.md) §B5 |
@@ -180,7 +180,7 @@ for all four networks, then `npm test`, then `npm run eval`, on every push to
   reload; a consent card shows only the first 140 characters of the request
   although the partner receives all of it.
 - **With-key timing is unmeasured.** The eval reports the zero-key time it
-  measured (median 0.4 ms for the pure functions) and says plainly that the
+  measured (median 0.3 ms for the pure functions) and says plainly that the
   with-key time needs a key and a browser. Do not quote a with-key time from
   this repo.
 - **Demo data is fictional.** All prices, stock levels, names, and addresses

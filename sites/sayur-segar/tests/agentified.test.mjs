@@ -14,6 +14,7 @@ import { StubElement } from "./stub_element.mjs";
 import { StubOption } from "./stub_option.mjs";
 import { ScriptedModel } from "./scripted_model.mjs";
 import { SiteData } from "../js/sayur-data.js";
+import { OrderWindow } from "../bridge/order-window.js";
 
 // Set for Sayur Segar.
 const NETWORK_NAME = "sayur_segar";
@@ -1120,8 +1121,48 @@ class AgentifiedSiteTest {
     assert.equal(direct.result.reason, content.refusal);
     assert.deepEqual(await AgentifiedSiteTest.readState(registry), before);
   }
+
+  /**
+   * The shared reserve_order write lists only the PasarKu hub as its caller, needs
+   * its own window for confirmation, and its item check refuses bad input without
+   * a window. Totals are worked out by hand: 2 kg wortel at Rp14.000 plus 3 ikat
+   * kangkung at Rp4.000 is Rp40.000.
+   */
+  static async testSharedWriteDefinitionAndCheck() {
+    const definition = OrderWindow.definition();
+    assert.equal(definition.name, "reserve_order");
+    assert.equal(definition.effect, "irreversible");
+    assert.equal(definition.availability, "bridge");
+    assert.equal(definition.confirmsInWindow, true);
+    assert.deepEqual(definition.callerOrigins, ["http://127.0.0.1:8080"]);
+    assert.ok(!definition.callerOrigins.includes("*"));
+    assert.ok(definition.description.includes("never ask for them"));
+    const checked = OrderWindow.checkItems([
+      { id: "wortel", quantity: 2 },
+      { id: "kangkung", quantity: 3 },
+    ]);
+    assert.equal(checked.ok, true);
+    assert.equal(checked.total, 40000);
+    assert.equal(checked.totalText, "Rp40.000");
+    assert.equal(OrderWindow.checkItems([{ id: "bayam", quantity: 41 }]).ok, false);
+    assert.match(OrderWindow.checkItems([{ id: "bayam", quantity: 41 }]).reason, /Stok Bayam tinggal 40 ikat/);
+    assert.equal(OrderWindow.checkItems([{ id: "no-such-id", quantity: 1 }]).ok, false);
+    assert.equal(OrderWindow.checkItems([
+      { id: "bayam", quantity: 1 },
+      { id: "bayam", quantity: 1 },
+    ]).ok, false);
+    assert.equal(OrderWindow.checkItems([]).ok, false);
+    // The bridge read returns only what the public page shows: no basket, no order.
+    const shared = await AgentifiedSiteTest.bridgeActions();
+    const read = await shared.get("get_shop_state").execute();
+    assert.equal(read.shop, "Sayur Segar");
+    assert.equal(Object.hasOwn(read, "cart"), false);
+    assert.equal(Object.hasOwn(read, "latestOrder"), false);
+    assert.equal(read.catalog.length, 18);
+  }
 }
 
+test("the shared reserve_order write lists the hub only and checks items without a window", AgentifiedSiteTest.testSharedWriteDefinitionAndCheck);
 test("network is valid, has no demo mode and keeps its grounding and partner rules", AgentifiedSiteTest.testNetworkIsValid);
 test("agentTools are local-only page actions or shared bridge actions, with no TODO left", AgentifiedSiteTest.testActionsMatchManifest);
 test("a shared write lists exact callers, never \"*\"", AgentifiedSiteTest.testSharedWritesListExactCallers);

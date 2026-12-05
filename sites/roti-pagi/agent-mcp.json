@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "front_man": "roti_pagi_assistant",
+  "network": "roti_pagi",
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

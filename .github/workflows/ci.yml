@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Check out the agentify-website skill (build tool)
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: spec-repo
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Validate every network (build --check)
+        run: |
+          for site in pasarku-hub sayur-segar roti-pagi antar-cepat; do
+            network=$(basename "sites/$site"/*.hocon .hocon)
+            (cd "sites/$site" && node ../../spec-repo/skills/agentify-website/scripts/build_network.mjs "$network.hocon" --manifest agent-manifest.json --check)
+          done
+
+      - name: Run Node tests (per action, per site)
+        run: npm test
+
+      - name: Run the eval (12 scenarios + evidence B1–B7)
+        run: npm run eval

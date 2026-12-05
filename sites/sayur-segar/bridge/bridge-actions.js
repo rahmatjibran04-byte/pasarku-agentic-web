@@ -9,6 +9,7 @@
 // its callerOrigins is EVERY_SITE. The PasarKu hub will call it (E6); listing the
 // hub's exact origin instead is a later tightening step once the hub's host is known.
 import { SiteData } from "../js/sayur-data.js";
+import { OrderWindow } from "./order-window.js";
 
 /**
  * Shares this site's catalog read with the agent sites that call its network.
@@ -31,6 +32,7 @@ class BridgeActions {
    */
   static registerActions(actions) {
     actions.register(BridgeActions.readStateAction());
+    actions.register(OrderWindow.definition());
   }
 
   /**

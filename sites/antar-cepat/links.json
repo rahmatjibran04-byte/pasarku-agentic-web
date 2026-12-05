@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "antar_cepat",
+        "antar_cepat_assistant"
+      ],
+      "front_man": "antar_cepat_assistant",
+      "network": "antar_cepat",
+      "url": "antar_cepat"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

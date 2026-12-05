@@ -1,0 +1,176 @@
+{
+  "startedAt": "2026-12-05T19:33:21.258Z",
+  "scenarios": [
+    {
+      "id": "S1",
+      "kind": "success",
+      "name": "Canonical weekly order, zero-key, three shops, one receipt",
+      "pass": true,
+      "ms": 28.7,
+      "details": "goods Rp76.000, fee Rp8.000, grand Rp84.000, receipt PK-0001, oracle match 100%"
+    },
+    {
+      "id": "S2",
+      "kind": "success",
+      "name": "Free delivery: goods Rp154.000 (>= Rp150.000) within 5 km",
+      "pass": true,
+      "ms": 1.5,
+      "details": "goods Rp154.000, fee Rp0, grand Rp154.000, receipt PK-0001, oracle match 100%"
+    },
+    {
+      "id": "S3",
+      "kind": "success",
+      "name": "Express delivery adds Rp5.000 on top of the distance fee",
+      "pass": true,
+      "ms": 0.9,
+      "details": "goods Rp42.000, fee Rp23.000, grand Rp65.000, receipt PK-0001, oracle match 100%"
+    },
+    {
+      "id": "S4",
+      "kind": "success",
+      "name": "Quote only: Marpoyan Damai for Rp60.000 of goods, no order placed",
+      "pass": true,
+      "ms": 0.5,
+      "details": "fee Rp12.000 for Marpoyan Damai, oracle match, no receipt"
+    },
+    {
+      "id": "S5",
+      "kind": "success",
+      "name": "Vegetables only, far zone (Rumbai, 14 km)",
+      "pass": true,
+      "ms": 2.1,
+      "details": "goods Rp27.000, fee Rp30.000, grand Rp57.000, receipt PK-0001, oracle match 100%"
+    },
+    {
+      "id": "S6",
+      "kind": "success",
+      "name": "Bread only, mid zone (Binawidya / Panam, 11 km)",
+      "pass": true,
+      "ms": 0.9,
+      "details": "goods Rp59.000, fee Rp24.000, grand Rp83.000, receipt PK-0001, oracle match 100%"
+    },
+    {
+      "id": "S7",
+      "kind": "success",
+      "name": "Basket edit: set exact quantities, remove with 0, version rises",
+      "pass": true,
+      "ms": 0.4,
+      "details": "goods Rp12.000, version 2"
+    },
+    {
+      "id": "S8",
+      "kind": "success",
+      "name": "Two orders in one tab: codes PK-0001 then PK-0002, basket cleared",
+      "pass": true,
+      "ms": 1.4,
+      "details": "first PK-0001 Rp84.000, second PK-0002 Rp48.000"
+    },
+    {
+      "id": "N1",
+      "kind": "negative",
+      "name": "Peer from a denied origin is refused before any contact",
+      "pass": true,
+      "ms": 0.6,
+      "details": "https://toko-asing.example not in allowed_peers (http://localhost:8081, http://[::1]:8082, http://localhost:8083); policy closed; 3 consent labels"
+    },
+    {
+      "id": "N2",
+      "kind": "negative",
+      "name": "Invalid network is rejected with a visible error, not run",
+      "pass": true,
+      "ms": 1.3,
+      "details": "validation errors: Network 'tools' array must not be empty. No front-man agent found.; unknown name resolves to nothing; malformed JSON throws"
+    },
+    {
+      "id": "N3",
+      "kind": "negative",
+      "name": "Over-budget request (13 steps, budget 12) is refused before running",
+      "pass": true,
+      "ms": 1,
+      "details": "max_steps 12; step 13 refused: \"Permintaan melebihi batas: 13 langkah, batas 12 langkah. Minta yang lebih singkat, atau pecah jadi dua pesan.\""
+    },
+    {
+      "id": "N4",
+      "kind": "negative",
+      "name": "Stock-out is answered honestly ('tidak tersedia' + alternative), nothing ordered",
+      "pass": true,
+      "ms": 0.9,
+      "details": "Cabai Rawit Merah tidak tersedia dalam jumlah 50 — stok tinggal 12. Alternatif yang tersedia: Daun Bawang Rp3.000/ikat, Kangkung Rp4.000/ikat."
+    }
+  ],
+  "evidence": {
+    "B2": {
+      "zeroKeyMsMedian": 0.3,
+      "zeroKeyMsRuns": [
+        0.4,
+        0.3,
+        0.2
+      ],
+      "withKeyMs": null,
+      "withKeyNote": "NOT MEASURED: needs a real key and a live browser; this runner has neither. Do not quote a with-key time until QA (E12) measures it in a browser."
+    },
+    "B3": {
+      "receiptScenariosChecked": 6,
+      "oracleMatch": 6,
+      "note": "Each receipt's goods total and delivery fee were recomputed from data/*.json and matched exactly (see scenario details)."
+    },
+    "B4": {
+      "peersWithConsentLabel": 3,
+      "peersTotal": 3,
+      "peers": [
+        {
+          "networkUrl": "http://localhost:8081/sayur_segar",
+          "label": "Sayur Segar",
+          "originAllowed": true
+        },
+        {
+          "networkUrl": "http://[::1]:8082/roti_pagi",
+          "label": "Roti Pagi",
+          "originAllowed": true
+        },
+        {
+          "networkUrl": "http://localhost:8083/antar_cepat",
+          "label": "Antar Cepat",
+          "originAllowed": true
+        }
+      ],
+      "peerPolicy": "closed",
+      "networkLog": {
+        "ranAt": "2026-12-05T19:30:05.365Z",
+        "waitedMs": 8000,
+        "totalRequests": 45,
+        "hubOriginRequests": 44,
+        "peerOriginRequests": 0,
+        "pass": true
+      },
+      "networkLogNote": "Live browser network log (eval/network-log.json, 2026-12-05T19:30:05.365Z): 45 requests in 8000 ms after load with no consent given — 0 to peer origins. Raw log: eval/network-log.json."
+    },
+    "B5": {
+      "sentinelKey": "sk-test-PASARKU-7f3a9c1e",
+      "sentinelOccurrencesInPeerPayloads": 0,
+      "peerFacingFilesScanned": 30,
+      "keyLikeOccurrences": 0,
+      "keyLikeFiles": [],
+      "note": "The sentinel is a fake key used only for this check. Peer-bound payloads are the partner request text; peer-facing files are manifests, network JSONs, HOCON, links.json and bridge scripts. The caller-side key store (runtime/byok.js) is intentionally excluded: the key lives in the caller's browser, never in a peer file."
+    },
+    "B6": {
+      "pass": true,
+      "details": "Cabai Rawit Merah tidak tersedia dalam jumlah 50 — stok tinggal 12. Alternatif yang tersedia: Daun Bawang Rp3.000/ikat, Kangkung Rp4.000/ikat."
+    },
+    "B7": {
+      "method": "Automated dry-run: node scripts/serve.mjs + fetch / and /agent-manifest.json (the README quickstart's own commands). Not a stranger test — that is QA (E12).",
+      "seconds": 0.2,
+      "firstByteMs": 236.9,
+      "pageOk": true,
+      "manifestOk": true,
+      "pass": true,
+      "summary": "serve + front page + manifest in 0.2s (first byte 236.9 ms); page OK, manifest OK"
+    },
+    "B1": {
+      "passed": 12,
+      "total": 12
+    }
+  },
+  "allPass": true,
+  "finishedAt": "2026-12-05T19:33:21.556Z"
+}

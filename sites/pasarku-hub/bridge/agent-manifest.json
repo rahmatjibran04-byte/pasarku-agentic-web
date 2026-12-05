@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "pasarku_hub"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

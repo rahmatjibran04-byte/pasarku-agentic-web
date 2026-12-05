@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "roti_pagi",
+        "roti_pagi_assistant"
+      ],
+      "front_man": "roti_pagi_assistant",
+      "network": "roti_pagi",
+      "url": "roti_pagi"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

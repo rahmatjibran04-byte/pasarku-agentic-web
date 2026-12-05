@@ -1,0 +1,11 @@
+{
+  "ranAt": "2026-12-05T19:30:05.365Z",
+  "page": "http://127.0.0.1:8080/",
+  "waitedMs": 8000,
+  "consentGiven": false,
+  "totalRequests": 45,
+  "hubOriginRequests": 44,
+  "peerOriginRequests": 0,
+  "peerRequests": [],
+  "pass": true
+}

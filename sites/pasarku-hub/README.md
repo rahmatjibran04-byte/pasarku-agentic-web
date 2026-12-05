@@ -18,9 +18,19 @@ node <spec-repo>/skills/agentify-website/scripts/serve_site.mjs sites/antar-cepa
 ```
 
 Then open http://127.0.0.1:8080/. The assistant needs your own LLM key
-(⚙ AI model settings); nothing is sent anywhere until you add one. To try the
-chat without a key, use the console checks in the skill's
-`references/bundle_and_hosting.md` ("Check without a key").
+(⚙ AI model settings); nothing is sent anywhere until you add one.
+
+## Demo without a key (deterministic)
+
+No key? Use the **"Demo tanpa key"** section on the page, or open
+http://127.0.0.1:8080/?demo=zero-key — the demo runs itself and ends in
+receipt PK-0001. It calls the same page functions as the assistant's tools
+(`js/zero-key.js`: parse → stock check → basket → quote → receipt), with no
+model call, no key, and no network request. Honest limit, stated on the page:
+this mode does **not** contact the three peer networks — it uses the hub's own
+copies of their public catalogs and tariffs. A live peer call needs the keyed
+assistant and your consent on each card. Tests: `tests/zero-key.test.mjs`
+(11 tests); eval scenarios S1–S8 in `eval/` run the same flow.
 
 Why four origins on three host names: the skill allows http only on
 `localhost`, `127.0.0.1` and `[::1]`, so Sayur Segar and Antar Cepat share the
@@ -114,6 +124,8 @@ bridges share (see each peer's README). No `sly_data` field is allowed anywhere.
   is generated, do not edit by hand.
 - `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/` — public bundle.
 - `site-actions.js` — the site's operations as `website_*` tools.
+- `js/zero-key.js` + `js/zero-key-ui.js` — the zero-key deterministic demo
+  (E9): same page functions, no model, no key; `tests/zero-key.test.mjs`.
 - `site.js` — boots the assistant + the confirmation dialog.
 - `bridge/` — the action bridge the build writes; it shares no actions.
 - `runtime/` — the skill's browser runtime, copied unchanged.

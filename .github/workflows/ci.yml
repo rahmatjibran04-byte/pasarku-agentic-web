@@ -34,5 +34,5 @@ jobs:
       - name: Run Node tests (per action, per site)
         run: npm test
 
-      - name: Run the eval (12 scenarios + evidence B1–B7)
+      - name: Run the eval (14 scenarios + evidence B1–B7)
         run: npm run eval

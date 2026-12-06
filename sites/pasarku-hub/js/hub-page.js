@@ -172,6 +172,19 @@ export class HubPage {
     this.doc.getElementById("cart-total").textContent = state.goodsTotalText;
     this.doc.getElementById("cart-count").textContent = String(state.count);
     this.doc.getElementById("cart-version").textContent = `Versi keranjang: ${state.version}`;
+    // M-1 (QA E12): an empty basket above a receipt looks broken unless it
+    // says why it is empty. After an order the basket is empty because the
+    // order cleared it — say so, naming the receipt.
+    const note = this.doc.getElementById("cart-note");
+    if (note) {
+      if (state.count === 0 && this.latestReceipt) {
+        note.textContent = `Keranjang dikosongkan setelah pesanan ${this.latestReceipt.code} dibuat.`;
+        note.hidden = false;
+      } else {
+        note.textContent = "";
+        note.hidden = true;
+      }
+    }
   }
 
   renderLatestReceipt() {

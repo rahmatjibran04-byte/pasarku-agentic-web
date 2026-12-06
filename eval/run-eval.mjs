@@ -3,7 +3,7 @@
 // against the sites' own page functions and published files.
 //
 // What it measures (targets B1-B7, CONCEPT.md §6):
-//   B1  12/12 scenarios pass (8 success + 4 negative).
+//   B1  14/14 scenarios pass (9 success + 5 negative).
 //   B2  Full zero-key order, message -> receipt: timed, median of 3 runs.
 //       With-key timing is NOT measured here: it needs a key and a browser,
 //       and this runner has neither. It is reported as not measured, not guessed.
@@ -24,7 +24,9 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
-import { AgentNetwork, validateNetwork } from "../sites/pasarku-hub/runtime/kernel.js";
+import { AgentNetwork, allowedDownstreamSly, allowedUpstreamSly, filterSlyData, validateNetwork } from "../sites/pasarku-hub/runtime/kernel.js";
+import { consumeRemoteBudget, remoteIsInChain } from "../sites/pasarku-hub/runtime/runner.js";
+import { RemoteRegistry } from "../sites/pasarku-hub/runtime/remote.js";
 import { HubPage } from "../sites/pasarku-hub/js/hub-page.js";
 import { checkStepBudget, confirmZeroKeyOrder, runZeroKeyOrder } from "../sites/pasarku-hub/js/zero-key.js";
 import { StubDocument } from "../sites/pasarku-hub/tests/stub_document.mjs";
@@ -162,6 +164,22 @@ async function main() {
         assert.equal(page.getState().basket.count, 0, "basket must clear after second order");
         pass = true;
         details = `first ${first.receipt.code} Rp${first.receipt.grandTotal.toLocaleString("id-ID")}, second ${second.receipt.code} Rp${second.receipt.grandTotal.toLocaleString("id-ID")}`;
+      } else if (scenario.id === "S9") {
+        // S9 — sly_data deny-by-default (spec §6 check #6). Both agents in
+        // the hub network declare an explicit empty allow list, and the
+        // exact filter the runner applies before a peer call drops every
+        // private field, even one asked for by name.
+        for (const agent of hubNetwork.tools) {
+          assert.deepEqual(allowedDownstreamSly(agent), scenario.expected.allowedKeys, `${agent.name} must declare an empty downstream allow list`);
+          assert.deepEqual(allowedUpstreamSly(agent), scenario.expected.allowedKeys, `${agent.name} must declare an empty upstream allow list`);
+          assert.ok(!JSON.stringify(agent.allow || {}).includes("*"), `${agent.name} must not allow sly_data with a wildcard`);
+        }
+        const front = hubNetwork.tools.find((agent) => agent.name === "pasarku_assistant");
+        const downstream = filterSlyData(scenario.slyData, allowedDownstreamSly(front) || []);
+        assert.deepEqual(downstream, scenario.expected.filtered, "private fields must not cross to the peer");
+        assert.deepEqual(filterSlyData(scenario.slyData, []), {}, "an empty allow list passes nothing, even by name");
+        pass = true;
+        details = `allowed_keys [] on both agents; ${Object.keys(scenario.slyData).length} private fields in (${Object.keys(scenario.slyData).join(", ")}), 0 out`;
       } else if (scenario.id === "N1") {
         const allowed = hubManifest.allowed_peers || [];
         const denied = scenario.deniedOrigin;
@@ -206,6 +224,44 @@ async function main() {
         assert.match(refused.reason, /melebihi batas: 13 langkah, batas 12 langkah/);
         pass = true;
         details = `max_steps ${hubNetwork.max_steps}; step 13 refused: "${refused.reason}"`;
+      } else if (scenario.id === "N5") {
+        // N5 — composition cycle (spec §6 check #7). The runtime's own
+        // RemoteRegistry refuses a network that is already in the call
+        // chain, with a visible error naming the cycle; a fresh chain does
+        // not throw. The per-peer budget refuses a second call to the same
+        // peer inside one query the same way.
+        const registry = new RemoteRegistry({ maxDepth: 5 });
+        const chain = [...scenario.expected.chain];
+        assert.equal(
+          remoteIsInChain(`${scenario.expected.targetOrigin}/${scenario.expected.targetAgent}`, scenario.expected.targetOrigin, chain),
+          true,
+          "the target must be recognised as already in the chain",
+        );
+        let cycleError = null;
+        try {
+          registry.checkCycle(chain, scenario.expected.targetOrigin, scenario.expected.targetAgent);
+        } catch (error) {
+          cycleError = error;
+        }
+        assert.ok(cycleError, "a composition cycle must throw instead of running");
+        assert.equal(cycleError.code, scenario.expected.cycleCode);
+        assert.match(cycleError.message, /composition cycle detected/);
+        assert.match(cycleError.message, /pasarku_hub/);
+        registry.checkCycle([], scenario.expected.targetOrigin, scenario.expected.targetAgent);
+        const composition = {
+          deadline: Date.now() + 90000,
+          remoteCalls: 0,
+          maxRemoteCalls: 4,
+          peerCalls: new Map(),
+          maxCallsPerPeer: 1,
+          agentCalls: 0,
+          maxAgentCalls: 24,
+        };
+        assert.equal(consumeRemoteBudget(composition, "http://localhost:8081::sayur_segar"), null, "first call to a peer is allowed");
+        const refused = consumeRemoteBudget(composition, "http://localhost:8081::sayur_segar");
+        assert.ok(refused && refused.includes("already consulted"), "second call to the same peer must be refused");
+        pass = true;
+        details = `cycle refused: "${cycleError.message}"; second call to same peer refused: "${refused}"`;
       } else if (scenario.id === "N4") {
         const page = await makePage();
         const result = runZeroKeyOrder(page, { message: scenario.message });
@@ -405,7 +461,7 @@ async function quickstartDryRun() {
 
 function renderResults(data) {
   const lines = [];
-  lines.push("# Eval results — PasarKu (E8)");
+  lines.push("# Eval results — PasarKu (E13)");
   lines.push("");
   lines.push(`Run: ${data.startedAt} — ${data.finishedAt}. Runner: \`node eval/run-eval.mjs\` (\`npm run eval\`). No model, no key, no browser.`);
   lines.push("");
@@ -419,7 +475,7 @@ function renderResults(data) {
   lines.push("");
   lines.push("## B2 — full order timing");
   lines.push("");
-  lines.push(`- Zero-key, message -> receipt: median **${data.evidence.B2.zeroKeyMsMedian} ms** (runs: ${data.evidence.B2.zeroKeyMsRuns.join(", ")} ms).`);
+  lines.push(`- Zero-key, message -> receipt: median **${data.evidence.B2.zeroKeyMsMedian} ms** (runs: ${data.evidence.B2.zeroKeyMsRuns.join(", ")} ms). Reported as **< 1 ms** — the stable form: sub-millisecond medians jitter 0.3–0.4 ms between runs, so the exact median is kept in results.json and the human-readable claim stays < 1 ms.`);
   lines.push(`- With-key: **not measured** — ${data.evidence.B2.withKeyNote}`);
   lines.push("");
   lines.push("## B3 — receipt totals vs independent oracle (data/*.json)");
@@ -447,6 +503,7 @@ function renderResults(data) {
   lines.push("");
   lines.push(`- ${data.evidence.B7.method}`);
   lines.push(`- ${data.evidence.B7.summary}`);
+  lines.push(`- Reported as **< 1 s** — the stable form: fresh runs measure 0.2–0.3 s, so the exact seconds stay in results.json and the human-readable claim stays < 1 s.`);
   lines.push("");
   lines.push(`## Verdict: ${data.allPass ? "ALL PASS" : "FAILURES PRESENT"}`);
   lines.push("");

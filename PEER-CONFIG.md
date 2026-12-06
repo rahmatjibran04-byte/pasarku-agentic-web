@@ -39,7 +39,7 @@ situs (`.`)**, bukan file `.hocon`.
 
 | Situs | Host rencana (`HOSTING.md`) | Origin produksi | Status |
 |---|---|---|---|
-| Hub (`pasarku-hub`) | GitHub Pages | `https://rahmatjibran04-byte.github.io/pasarku-agentic-web/` (+ path folder hub saat deploy) | ✅ Live, CORS lolos |
+| Hub (`pasarku-hub`) | GitHub Pages | `https://rahmatjibran04-byte.github.io/pasarku-agentic-web/` (hub served from repo root since E13) | ✅ Live, CORS lolos |
 | Sayur (`sayur-segar`) | Netlify (gratis) | `https://<nama>.netlify.app` | ⏳ TBD — butuh ukup |
 | Roti (`roti-pagi`) | Cloudflare Pages (gratis) | `https://<nama>.pages.dev` | ⏳ TBD — butuh ukup |
 | Kurir (`antar-cepat`) | Vercel (gratis) | `https://<nama>.vercel.app` | ⏳ TBD — butuh ukup; fallback: jadi site action di hub |

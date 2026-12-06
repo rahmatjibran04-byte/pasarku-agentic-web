@@ -127,6 +127,26 @@ export const SCENARIOS = [
     },
   },
   {
+    id: "S9",
+    kind: "success",
+    name: "Private context (sly_data) is deny-by-default: nothing reaches a peer unless a field is named",
+    // The hub network declares allow.to_downstream.sly_data = [] on both
+    // agents (spec MVP 0.3 §6 check #6: "private context is absent at the
+    // peer unless a named field is explicitly allowed"). No field is named,
+    // so the runner's filter must drop every private field — including a
+    // key, an address and a session token — before any peer call.
+    slyData: {
+      user_key: "sk-test-PASARKU-7f3a9c1e",
+      home_address: "Jl. Samarinda No. 5, Pekanbaru",
+      session_token: "sess-test-PASARKU-9d2b",
+      phone: "0812-0000-0000",
+    },
+    expected: {
+      allowedKeys: [],
+      filtered: {},
+    },
+  },
+  {
     id: "N1",
     kind: "negative",
     name: "Peer from a denied origin is refused before any contact",
@@ -157,6 +177,23 @@ export const SCENARIOS = [
     expected: {
       maxSteps: 12,
       refusedAtStep: 13,
+    },
+  },
+  {
+    id: "N5",
+    kind: "negative",
+    name: "Composition cycle is stopped with a visible error, not run",
+    expected: {
+      // The hub calling its own network again in the same request is a
+      // cycle: RemoteRegistry.checkCycle throws COMPOSITION_CYCLE with the
+      // chain in the message, and the runtime turns that into a visible
+      // "already in this request's call chain" skip instead of running it.
+      // A second call to the same peer in one query is refused the same way
+      // by the per-peer budget (maxCallsPerPeer 1).
+      cycleCode: "COMPOSITION_CYCLE",
+      chain: ["http://127.0.0.1:8080::pasarku_hub"],
+      targetOrigin: "http://127.0.0.1:8080",
+      targetAgent: "pasarku_hub",
     },
   },
   {

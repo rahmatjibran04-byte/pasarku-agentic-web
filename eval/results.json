@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-12-05T19:33:21.258Z",
+  "startedAt": "2026-12-06T05:37:58.017Z",
   "scenarios": [
     {
       "id": "S1",
       "kind": "success",
       "name": "Canonical weekly order, zero-key, three shops, one receipt",
       "pass": true,
-      "ms": 28.7,
+      "ms": 28,
       "details": "goods Rp76.000, fee Rp8.000, grand Rp84.000, receipt PK-0001, oracle match 100%"
     },
     {
@@ -14,7 +14,7 @@
       "kind": "success",
       "name": "Free delivery: goods Rp154.000 (>= Rp150.000) within 5 km",
       "pass": true,
-      "ms": 1.5,
+      "ms": 1.8,
       "details": "goods Rp154.000, fee Rp0, grand Rp154.000, receipt PK-0001, oracle match 100%"
     },
     {
@@ -22,7 +22,7 @@
       "kind": "success",
       "name": "Express delivery adds Rp5.000 on top of the distance fee",
       "pass": true,
-      "ms": 0.9,
+      "ms": 1,
       "details": "goods Rp42.000, fee Rp23.000, grand Rp65.000, receipt PK-0001, oracle match 100%"
     },
     {
@@ -30,7 +30,7 @@
       "kind": "success",
       "name": "Quote only: Marpoyan Damai for Rp60.000 of goods, no order placed",
       "pass": true,
-      "ms": 0.5,
+      "ms": 2,
       "details": "fee Rp12.000 for Marpoyan Damai, oracle match, no receipt"
     },
     {
@@ -38,7 +38,7 @@
       "kind": "success",
       "name": "Vegetables only, far zone (Rumbai, 14 km)",
       "pass": true,
-      "ms": 2.1,
+      "ms": 0.9,
       "details": "goods Rp27.000, fee Rp30.000, grand Rp57.000, receipt PK-0001, oracle match 100%"
     },
     {
@@ -54,7 +54,7 @@
       "kind": "success",
       "name": "Basket edit: set exact quantities, remove with 0, version rises",
       "pass": true,
-      "ms": 0.4,
+      "ms": 1.1,
       "details": "goods Rp12.000, version 2"
     },
     {
@@ -62,15 +62,23 @@
       "kind": "success",
       "name": "Two orders in one tab: codes PK-0001 then PK-0002, basket cleared",
       "pass": true,
-      "ms": 1.4,
+      "ms": 1.2,
       "details": "first PK-0001 Rp84.000, second PK-0002 Rp48.000"
+    },
+    {
+      "id": "S9",
+      "kind": "success",
+      "name": "Private context (sly_data) is deny-by-default: nothing reaches a peer unless a field is named",
+      "pass": true,
+      "ms": 1.1,
+      "details": "allowed_keys [] on both agents; 4 private fields in (user_key, home_address, session_token, phone), 0 out"
     },
     {
       "id": "N1",
       "kind": "negative",
       "name": "Peer from a denied origin is refused before any contact",
       "pass": true,
-      "ms": 0.6,
+      "ms": 0.5,
       "details": "https://toko-asing.example not in allowed_peers (http://localhost:8081, http://[::1]:8082, http://localhost:8083); policy closed; 3 consent labels"
     },
     {
@@ -78,7 +86,7 @@
       "kind": "negative",
       "name": "Invalid network is rejected with a visible error, not run",
       "pass": true,
-      "ms": 1.3,
+      "ms": 1.2,
       "details": "validation errors: Network 'tools' array must not be empty. No front-man agent found.; unknown name resolves to nothing; malformed JSON throws"
     },
     {
@@ -86,15 +94,23 @@
       "kind": "negative",
       "name": "Over-budget request (13 steps, budget 12) is refused before running",
       "pass": true,
-      "ms": 1,
+      "ms": 0.3,
       "details": "max_steps 12; step 13 refused: \"Permintaan melebihi batas: 13 langkah, batas 12 langkah. Minta yang lebih singkat, atau pecah jadi dua pesan.\""
+    },
+    {
+      "id": "N5",
+      "kind": "negative",
+      "name": "Composition cycle is stopped with a visible error, not run",
+      "pass": true,
+      "ms": 0.4,
+      "details": "cycle refused: \"composition cycle detected: http://127.0.0.1:8080::pasarku_hub -> http://127.0.0.1:8080::pasarku_hub\"; second call to same peer refused: \"that network was already consulted for this query\""
     },
     {
       "id": "N4",
       "kind": "negative",
       "name": "Stock-out is answered honestly ('tidak tersedia' + alternative), nothing ordered",
       "pass": true,
-      "ms": 0.9,
+      "ms": 1.1,
       "details": "Cabai Rawit Merah tidak tersedia dalam jumlah 50 — stok tinggal 12. Alternatif yang tersedia: Daun Bawang Rp3.000/ikat, Kangkung Rp4.000/ikat."
     }
   ],
@@ -136,14 +152,14 @@
       ],
       "peerPolicy": "closed",
       "networkLog": {
-        "ranAt": "2026-12-05T19:30:05.365Z",
+        "ranAt": "2026-12-06T05:37:37.086Z",
         "waitedMs": 8000,
         "totalRequests": 45,
         "hubOriginRequests": 44,
         "peerOriginRequests": 0,
         "pass": true
       },
-      "networkLogNote": "Live browser network log (eval/network-log.json, 2026-12-05T19:30:05.365Z): 45 requests in 8000 ms after load with no consent given — 0 to peer origins. Raw log: eval/network-log.json."
+      "networkLogNote": "Live browser network log (eval/network-log.json, 2026-12-06T05:37:37.086Z): 45 requests in 8000 ms after load with no consent given — 0 to peer origins. Raw log: eval/network-log.json."
     },
     "B5": {
       "sentinelKey": "sk-test-PASARKU-7f3a9c1e",
@@ -160,17 +176,17 @@
     "B7": {
       "method": "Automated dry-run: node scripts/serve.mjs + fetch / and /agent-manifest.json (the README quickstart's own commands). Not a stranger test — that is QA (E12).",
       "seconds": 0.2,
-      "firstByteMs": 236.9,
+      "firstByteMs": 237.2,
       "pageOk": true,
       "manifestOk": true,
       "pass": true,
-      "summary": "serve + front page + manifest in 0.2s (first byte 236.9 ms); page OK, manifest OK"
+      "summary": "serve + front page + manifest in 0.2s (first byte 237.2 ms); page OK, manifest OK"
     },
     "B1": {
-      "passed": 12,
-      "total": 12
+      "passed": 14,
+      "total": 14
     }
   },
   "allPass": true,
-  "finishedAt": "2026-12-05T19:33:21.556Z"
+  "finishedAt": "2026-12-06T05:37:58.394Z"
 }

@@ -71,6 +71,9 @@ async function main() {
     "--remote-debugging-port=9222", "--window-size=1280,900", "about:blank",
   ]);
   const requests = [];
+  // NOTE: process.exit must never run inside the try below — it would skip
+  // the finally that kills Chrome and the servers, leaving them orphaned.
+  let exitCode = 1;
   try {
     if (!(await waitFor("http://127.0.0.1:8080/agent-manifest.json"))) {
       throw new Error("hub server did not come up");
@@ -136,13 +139,14 @@ async function main() {
       console.log(`Peer requests: ${JSON.stringify(peerRequests)}`);
     }
     console.log(`Wrote eval/network-log.json — ${result.pass ? "PASS" : "FAIL"}`);
-    process.exit(result.pass ? 0 : 1);
+    exitCode = result.pass ? 0 : 1;
   } finally {
     chromeProcess.kill();
     for (const server of servers) {
       server.kill();
     }
   }
+  process.exit(exitCode);
 }
 
 main().catch((error) => {

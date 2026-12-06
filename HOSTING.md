@@ -1,9 +1,9 @@
 # HOSTING — validasi E1 (Open Agentic Web Challenge, PasarKu)
 
 **Tanggal:** 6 Des 2026
-**Status:** 1 dari 3 origin TERVERIFIKASI live (GitHub Pages). 2 origin sisanya
-MENUNGGU ukup menghubungkan akun hosting — langkahnya ada di bawah, tidak ada
-kredensial yang ditulis di sini.
+**Status:** hub LIVE di root GitHub Pages (E13, ganti halaman trial E1). 2 origin
+peer sisanya MENUNGGU ukup menghubungkan akun hosting — langkahnya ada di
+bawah, tidak ada kredensial yang ditulis di sini.
 
 ## Kenapa ini penting
 
@@ -18,13 +18,25 @@ action di hub sebagai fallback).
 ### 1. GitHub Pages — ✅ LOLOS (origin #1, terverifikasi live)
 
 - **Deploy:** repo `rahmatjibran04-byte/pasarku-agentic-web`, branch `main`, path `/`,
-  diaktifkan via GitHub Pages API 6 Des 2026. File trial: `index.html`,
-  `agent-manifest.json`, `.nojekyll` (repo root).
+  diaktifkan via GitHub Pages API 6 Des 2026. File trial E1 (`index.html`,
+  `agent-manifest.json`, `.nojekyll` di root) diganti E13 dengan **hub asli**:
+  salinan deploy `sites/pasarku-hub/` (tanpa `tests/`) di root repo.
 - **URL:** https://rahmatjibran04-byte.github.io/pasarku-agentic-web/
 - **Bukti fetch lintas origin** (6 Des 2026, `curl -H "Origin: https://example.com"`):
   - `GET .../agent-manifest.json` → **HTTP 200**, `Content-Type: application/json`,
     **`Access-Control-Allow-Origin: *`**, isi byte-identik dengan file yang diunggah.
   - `GET .../` (index.html trial) → **HTTP 200**.
+- **Bukti E13 (root = hub, bukan trial):** setelah upload, `curl` ke root
+  mengembalikan `index.html` hub ("PasarKu — Satu Pesan, Tiga Warung") dan
+  `agent-manifest.json` dengan `networks[0].name = "pasarku_hub"` (bukan lagi
+  `hosting_trial`). Diverifikasi lokal dulu dengan serve root copy di port
+  8095 (200 untuk `/`, `/agent-manifest.json`, `/pasarku_hub.network.json`),
+  lalu `curl` ke URL Pages setelah deploy.
+- **Aturan re-copy:** root adalah salinan deploy, bukan sumber. Setelah ada
+  perubahan di `sites/pasarku-hub/`, salin ulang file yang berubah ke root
+  (kecuali `tests/` dan `README.md` situs) dan upload. Satu-satunya beda
+  antara root dan situs: footer root menautkan `README.md`, bukan
+  `../README.md`.
 - **Kesimpulan:** GitHub Pages mengirim `Access-Control-Allow-Origin: *` secara
   default — tanpa konfigurasi tambahan. Cocok untuk SATU situs PasarKu.
   Bukti tambahan: `https://pages.github.com/` juga mengirim header yang sama

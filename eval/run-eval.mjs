@@ -19,7 +19,7 @@
 //   B7  Automated quickstart dry-run: serve the hub from the README's own
 //       commands and fetch it, timed. A real stranger test is QA (E12).
 //
-// Exit code 0 only when all 12 scenarios pass. Writes eval/results.json and
+// Exit code 0 only when all 14 scenarios pass. Writes eval/results.json and
 // eval/RESULTS.md with the measured numbers.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";

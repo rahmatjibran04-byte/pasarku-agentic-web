@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "pasarku_hub",
+        "pasarku_assistant"
+      ],
+      "front_man": "pasarku_assistant",
+      "network": "pasarku_hub",
+      "url": "pasarku_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

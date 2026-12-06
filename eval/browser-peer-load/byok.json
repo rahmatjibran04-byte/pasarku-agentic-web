@@ -1,0 +1,34 @@
+{
+  "ranAt": "2026-12-06T05:35:52.538Z",
+  "keyUsed": "sentinel fake key sk-test-PASARKU-7f3a9c1e (never a real key)",
+  "storage": "localStorage, origin-scoped (nsweb-byok-profiles-v1) — the key lives in this browser only",
+  "beforeDelete": {
+    "version": 1,
+    "selectedId": "p_mock_router",
+    "updatedAt": "2026-12-06T05:35:51.334Z",
+    "profiles": [
+      {
+        "id": "p_mock_router",
+        "name": "Mock router lokal (scripted)",
+        "key": "…9c1e",
+        "model": "neuro-san-mock-scripted",
+        "router": "http://127.0.0.1:8091/v1",
+        "runner": false,
+        "updatedAt": "2026-12-06T05:35:51.334Z"
+      }
+    ]
+  },
+  "deleteClick": "clicked Delete setup",
+  "hintAfterDelete": "Free tiers have usage limits and may vary by region. Other providers may require billing.",
+  "afterDelete": {
+    "version": 1,
+    "selectedId": "",
+    "updatedAt": "2026-12-06T05:35:52.074Z",
+    "profiles": []
+  },
+  "profileDeleted": true,
+  "screenshots": [
+    "byok-panel.png",
+    "byok-deleted.png"
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "ranAt": "2026-12-06T05:34:31.519Z",
+  "mock": true,
+  "scriptedModel": "neuro-san-mock-scripted",
+  "scriptedRouter": "eval/mock-router.mjs (local, 127.0.0.1:8091)",
+  "keyUsed": "sentinel fake key sk-test-PASARKU-7f3a9c1e (never a real key)",
+  "liveKeyedRun": "PENDING — needs Otari credit, which this repo does not have",
+  "message": "Cek stok: 2 kg wortel dan 1 kg tomat di Sayur Segar — berapa totalnya?",
+  "checks": {
+    "assistantReady": true,
+    "messageSent": true,
+    "consentCardShown": true,
+    "noPeerContactBeforeConsent": true,
+    "consentAllowed": true,
+    "peerAnsweredWithRealTotal": true,
+    "noAuthorizationToPeer": true,
+    "keySentOnlyToChosenRouter": true,
+    "mockScriptFollowed": true
+  },
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/styles.css",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/js/app.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/js/zero-key-ui.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/site.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/js/hub-page.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/js/zero-key.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMTEuOTkgMkM2LjQ3IDIgMiA2LjQ4IDIgMTJzNC40NyAxMCA5Ljk5IDEwQzE3LjUyIDIyIDIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTEuOTkgMnpNMTIgMjBjLTQuNDIgMC04LTMuNTgtOC04czMuNTgtOCA4LTggOCAzLjU4IDggOC0zLjU4IDgtOCA4eiIvPjxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMTIuNSA3SDExdjZsNS4yNSAzLjE1Ljc1LTEuMjMtNC41LTIuNjd6Ii8+PC9zdmc+",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/js/hub-data.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/index.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/engine.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/trace.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/ui.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/kernel.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/hocon.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/actions.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/byok.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/openrouter-connect.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/otari-connect.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/favicon.ico",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/llm.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/sandbox.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/remote.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/runner.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/mcp.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/model.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/cruse.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/execution-stream.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/turn-control.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/action-transport.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/web-crypto.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/generated/graph.gen.mjs",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/generated/validation.gen.mjs",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/cruse-render.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/turn-status.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/in-use-line.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/enter-key.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/trusted-types.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/provider-error.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/form-actions.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/runtime/discovered-actions.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/agent-manifest.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/agent-manifest.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/pasarku_hub.network.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/links.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8080/site-actions.js",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/models",
+      "method": "OPTIONS",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/models",
+      "method": "GET",
+      "hasAuthorization": true
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "method": "OPTIONS",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "method": "POST",
+      "hasAuthorization": true
+    },
+    {
+      "url": "http://localhost:8081/agent-manifest.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/sayur_segar.network.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/links.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/bridge/action-bridge.html",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "method": "POST",
+      "hasAuthorization": true
+    },
+    {
+      "url": "http://localhost:8081/bridge/action-bridge.html",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "method": "POST",
+      "hasAuthorization": true
+    },
+    {
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "method": "POST",
+      "hasAuthorization": true
+    }
+  ],
+  "mockRouterLog": {
+    "startedAt": "2026-12-06T05:34:31.995Z",
+    "model": "neuro-san-mock-scripted",
+    "requests": [
+      {
+        "at": "2026-12-06T05:34:33.710Z",
+        "model": "neuro-san-mock-scripted",
+        "toolsOffered": [
+          "sayur_segar",
+          "roti_pagi",
+          "antar_cepat",
+          "pasarku_validator",
+          "website_get_hub_state",
+          "website_search_produce",
+          "website_search_bakery",
+          "website_quote_delivery",
+          "website_build_basket",
+          "website_place_order",
+          "render_cruse"
+        ],
+        "toolResultsSoFar": [],
+        "lastToolResultContent": null,
+        "decision": "hub asks peer sayur_segar for stock",
+        "toolCalls": [
+          "sayur_segar"
+        ],
+        "hasAuthHeader": true
+      },
+      {
+        "at": "2026-12-06T05:34:35.231Z",
+        "model": "neuro-san-mock-scripted",
+        "toolsOffered": [
+          "website_get_shop_state",
+          "website_reserve_order",
+          "render_cruse"
+        ],
+        "toolResultsSoFar": [],
+        "lastToolResultContent": null,
+        "decision": "peer reads its own catalog with website_get_shop_state",
+        "toolCalls": [
+          "website_get_shop_state"
+        ],
+        "hasAuthHeader": true
+      },
+      {
+        "at": "2026-12-06T05:34:35.356Z",
+        "model": "neuro-san-mock-scripted",
+        "toolsOffered": [
+          "website_get_shop_state",
+          "website_reserve_order",
+          "render_cruse"
+        ],
+        "toolResultsSoFar": [
+          "website_get_shop_state"
+        ],
+        "lastToolResultContent": "{\"action\":\"http://localhost:8081/sayur_segar#get_shop_state\",\"requestId\":\"39ff79aa-e64c-450d-994f-a80854e8db80:0\",\"status\":\"succeeded\",\"result\":{\"shop\":\"Sayur Segar\",\"catalog\":[{\"id\":\"bayam\",\"name\":\"Bayam\",\"price\":5000,\"priceText\":\"Rp5.000\",\"unit\":\"ikat\",\"stock\":40},{\"id\":\"kangkung\",\"name\":\"Kangkung\",\"price\":4000,\"priceText\":\"Rp4.000\",\"unit\":\"ikat\",\"stock\":40},{\"id\":\"sawi-hijau\",\"name\":\"Sawi Hijau\",\"price\":12000,\"priceText\":\"Rp12.000\",\"unit\":\"kg\",\"stock\":25},{\"id\":\"wortel\",\"name\":\"Wortel\",\"price\":14000,\"priceText\":\"Rp14.000\",\"unit\":\"kg\",\"stock\":30},{\"id\":\"kentang\",\"name\":\"Kentang\",\"price\":16000,\"priceText\":\"Rp16.000\",\"unit\":\"kg\",\"stock\":30},{\"id\":\"tomat\",\"name\":\"Tomat\",\"price\":12000,\"priceText\":\"Rp12.000\",\"unit\":\"kg\",\"stock\":25},{\"id\":\"cabai-merah\",\"name\":\"Cabai Merah Keriting\",\"price\":480",
+        "decision": "peer answers from its own catalog result",
+        "toolCalls": [],
+        "hasAuthHeader": true
+      },
+      {
+        "at": "2026-12-06T05:34:35.366Z",
+        "model": "neuro-san-mock-scripted",
+        "toolsOffered": [
+          "sayur_segar",
+          "roti_pagi",
+          "antar_cepat",
+          "pasarku_validator",
+          "website_get_hub_state",
+          "website_search_produce",
+          "website_search_bakery",
+          "website_quote_delivery",
+          "website_build_basket",
+          "website_place_order",
+          "render_cruse"
+        ],
+        "toolResultsSoFar": [
+          "sayur_segar"
+        ],
+        "lastToolResultContent": "{\"cruse\":1,\"text\":\"Stok tersedia: Wortel Rp14.000/kg (stok 30), Tomat Rp12.000/kg (stok 25). Total 2 kg wortel + 1 kg tomat = Rp40.000.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8081\",\"network\":\"sayur_segar\",\"agent\":\"sayur_segar_assistant\",\"invocation\":\"cruse-2\"}}",
+        "decision": "hub reports the peer's answer",
+        "toolCalls": [],
+        "hasAuthHeader": true
+      }
+    ]
+  },
+  "pass": true,
+  "routerInUse": "{\"baseUrl\":\"http://127.0.0.1:8091/v1\",\"keySuffix\":\"9c1e\"}",
+  "inUseLine": "In use: 127.0.0.1:8091 · neuro-san-mock-scripted · key ending …9c1e",
+  "consentCard": {
+    "title": "🔗 Contact Sayur Segar on your behalf?",
+    "sub": "localhost:8081 · est. ~176 tokens",
+    "request": "“Cek stok: 2 kg wortel, 1 kg tomat. Berapa totalnya?”"
+  },
+  "peerRequestsBeforeConsent": 0,
+  "finalChatText": "\n        Halo! Tulis satu pesan belanja — sayur, roti, dan antar — dan saya yang mengurus ketiganya. Contoh: belanja mingguan, sayur untuk 4 orang 3 hari, roti 2 loaf, antar ke Jl. Samarinda No. 5 jam 4 sore.\n      Cek stok: 2 kg wortel dan 1 kg tomat di Sayur Segar — berapa totalnya?🔗 Contact Sayur Segar on your behalf?localhost:8081 · est. ~176 tokens“Cek stok: 2 kg wortel, 1 kg tomat. Berapa totalnya?”✓ AllowedSayur Segar menjawab: Stok tersedia: Wortel Rp14.000/kg (stok 30), Tomat Rp12.000/kg (stok 25). Total 2 kg wortel + 1 kg tomat = Rp40.000.",
+  "runtimeMockBadge": [
+    "LLM ROUTING ERROR — peer used mock"
+  ],
+  "peerManifestFetched": true,
+  "peerNetworkFetched": true,
+  "peerRequests": [
+    {
+      "url": "http://localhost:8081/agent-manifest.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/sayur_segar.network.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/links.json",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/bridge/action-bridge.html",
+      "method": "GET",
+      "hasAuthorization": false
+    },
+    {
+      "url": "http://localhost:8081/bridge/action-bridge.html",
+      "method": "GET",
+      "hasAuthorization": false
+    }
+  ]
+}

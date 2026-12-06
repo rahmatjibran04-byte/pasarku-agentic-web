@@ -26,11 +26,12 @@ No key? Use the **"Demo tanpa key"** section on the page, or open
 http://127.0.0.1:8080/?demo=zero-key — the demo runs itself and ends in
 receipt PK-0001. It calls the same page functions as the assistant's tools
 (`js/zero-key.js`: parse → stock check → basket → quote → receipt), with no
-model call, no key, and no network request. Honest limit, stated on the page:
+model call, no key, and no network request. The steps stream live, one at a
+time, with each step's real measured time — not a static numbered list. Honest limit, stated on the page:
 this mode does **not** contact the three peer networks — it uses the hub's own
 copies of their public catalogs and tariffs. A live peer call needs the keyed
 assistant and your consent on each card. Tests: `tests/zero-key.test.mjs`
-(11 tests); eval scenarios S1–S8 in `eval/` run the same flow.
+(11 tests); eval scenarios S1–S9 + N1–N5 in `eval/` run the same flow.
 
 Why four origins on three host names: the skill allows http only on
 `localhost`, `127.0.0.1` and `[::1]`, so Sayur Segar and Antar Cepat share the
@@ -72,6 +73,10 @@ node <spec-repo>/skills/agentify-website/scripts/check_partner.mjs http://127.0.
 - Offer to also reserve the order at each shop: when the visitor agrees, the
   peer's own window opens, where the visitor checks it and types their own
   details — the assistant never asks for them in chat.
+- Before presenting a receipt, ask `pasarku_validator` — the second agent in
+  this network — to re-check its arithmetic, and report what it says
+  (spec MVP 0.3 §6 check #1: a two-agent HOCON network; test
+  `testValidatorAgentDelegation`).
 - It declines what the hub cannot do: delivery outside Pekanbaru (more than
   20 km from Pasar Sail), online payment, real-time courier tracking, or items
   not in the shops' catalogs.

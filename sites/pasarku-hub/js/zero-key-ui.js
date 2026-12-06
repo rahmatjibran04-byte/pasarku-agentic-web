@@ -45,15 +45,27 @@ export function startZeroKeyDemo(doc = document) {
   const status = doc.getElementById("zero-key-status");
   let pending = null;
 
-  const run = (autoConfirm) => {
+  // Pacing between streamed steps. The computation itself is deterministic
+  // and instant; the pause only lets the visitor follow each step as it
+  // appears, instead of receiving a static numbered list all at once.
+  const STEP_PAUSE_MS = 400;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const run = async (autoConfirm) => {
     stepsList.replaceChildren();
     summaryBox.hidden = true;
     pending = null;
+    runButton.disabled = true;
     status.textContent = "Menjalankan demo tanpa key…";
     const result = runZeroKeyOrder(App.page, { message: messageInput.value });
+    // Stream the steps live, one at a time, with the real per-step time
+    // each step measured — not a static list dumped in one go.
     for (const entry of result.steps) {
       renderStep(stepsList, doc, entry);
+      status.textContent = `Langkah ${entry.step}/${result.steps.length}: ${entry.label} — ${entry.ok ? "berhasil" : "gagal"}.`;
+      await sleep(STEP_PAUSE_MS);
     }
+    runButton.disabled = false;
     if (!result.ok) {
       status.textContent = `Demo berhenti: ${result.reason}`;
       return result;
@@ -82,6 +94,13 @@ export function startZeroKeyDemo(doc = document) {
     }
     const result = confirmZeroKeyOrder(App.page, pending);
     if (result.ok) {
+      // M-2 (QA E12): the last step must not still say it waits for
+      // approval once the receipt exists. Rewrite it to the outcome.
+      const lastStep = stepsList.lastElementChild;
+      if (lastStep) {
+        lastStep.textContent =
+          `Langkah ${stepsList.children.length}: Pesanan ${result.receipt.code} berhasil dibuat — total bayar ${result.receipt.grandTotalText}. Keranjang dikosongkan setelah pesanan dibuat.`;
+      }
       status.textContent = `Pesanan ${result.receipt.code} berhasil dibuat. Total bayar ${result.receipt.grandTotalText}.`;
       summaryBox.hidden = true;
       pending = null;

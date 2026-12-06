@@ -15,24 +15,38 @@ marketplace. Three independent static agent websites, following the
 
 | Check | Result | Raw evidence |
 |---|---|---|
-| Eval scenarios (`npm run eval`) | **12/12 pass** (8 success + 4 negative) | [eval/RESULTS.md](eval/RESULTS.md) · [eval/results.json](eval/results.json) |
-| Node tests, per action per site (`npm test`) | **106/106 pass** (hub 35, sayur 24, roti 24, kurir 23) | `sites/*/tests/*.test.mjs` |
-| Full order, zero-key, message → receipt | median **0.3 ms** (runs 0.4, 0.3, 0.2 ms) | [eval/RESULTS.md](eval/RESULTS.md) §B2 |
+| Eval scenarios (`npm run eval`) | **14/14 pass** (9 success + 5 negative) | [eval/RESULTS.md](eval/RESULTS.md) · [eval/results.json](eval/results.json) |
+| Node tests, per action per site (`npm test`) | **107/107 pass** (hub 36, sayur 24, roti 24, kurir 23) | `sites/*/tests/*.test.mjs` |
+| Full order, zero-key, message → receipt | **< 1 ms** (median of 3 runs, exact numbers in `eval/results.json`) | [eval/RESULTS.md](eval/RESULTS.md) §B2 |
 | Receipt totals vs independent oracle (`data/*.json`) | **6/6 match exactly** (0 invented numbers) | [eval/RESULTS.md](eval/RESULTS.md) §B3 |
 | Consent before peer contact | **3/3 peers** labelled + allowed; live network log: **0 requests to peer origins** before consent (45 requests total, 44 to the hub) | [eval/network-log.json](eval/network-log.json) |
 | User key reaching a peer | **0 occurrences** (sentinel fake key in every peer-bound payload; 0 key-like strings in 30 peer-facing files) | [eval/RESULTS.md](eval/RESULTS.md) §B5 |
+| Private context (`sly_data`) reaching a peer | **0 fields** — both hub agents declare `allow.sly_data: []` (deny-by-default) | [eval/RESULTS.md](eval/RESULTS.md) §S9 |
+| Composition cycle stopped | **Refused with a visible error** (`COMPOSITION_CYCLE`); 2nd call to same peer in one query refused | [eval/RESULTS.md](eval/RESULTS.md) §N5 |
+| Peer load after consent, scripted model (MOCK) | **PASS in a real browser** — consent card → Allow → peer manifest + network fetched from 2nd origin → peer answers with its real numbers (Rp40.000); key sent only to the chosen router | [eval/browser-peer-load/log.json](eval/browser-peer-load/log.json) |
 | Stock-out answered honestly | "tidak tersedia" + in-stock alternatives; **no receipt, no basket change** | [eval/RESULTS.md](eval/RESULTS.md) §B6 |
-| Quickstart dry-run (serve + fetch from README) | **~0.2 s** to first page + manifest | [eval/RESULTS.md](eval/RESULTS.md) §B7 |
+| Quickstart dry-run (serve + fetch from README) | **< 1 s** to first page + manifest | [eval/RESULTS.md](eval/RESULTS.md) §B7 |
 
 With-key timing is **not measured** yet: it needs a real key and a live browser,
 and this repo does not guess numbers it has not measured. See Known limits.
 
-![Zero-key demo in a real browser: one message, five steps, receipt PK-0001 for Rp84.000](docs/screenshots/hub-zero-key.png)
+![Receipt PK-0001 for Rp84.000, close-up: 2× Wortel, 1× Tomat + 2× Roti Tawar Putih, belanja Rp76.000 + ongkir Rp8.000](docs/screenshots/receipt-closeup.png)
 
-*The hub in a real browser (`?demo=zero-key`): the five deterministic steps, the
-receipt PK-0001 — 2× Wortel, 1× Tomat + 2× Roti Tawar Putih, belanja Rp76.000 +
-ongkir Rp8.000 = Rp84.000 — and the assistant panel listing the three partner
-networks. No key was used for this screenshot.*
+*Receipt PK-0001, close-up — 2× Wortel, 1× Tomat + 2× Roti Tawar Putih,
+belanja Rp76.000 + ongkir Rp8.000 = Rp84.000. The basket above it now says
+"Keranjang dikosongkan setelah pesanan PK-0001 dibuat", and the last demo step
+reads as the outcome, not as "waiting for approval".*
+
+![Consent card in a real browser: "Contact Sayur Segar on your behalf?", localhost:8081, request text, Allow / Always allow / Decline](eval/browser-peer-load/02-consent-card.png)
+
+*A consent card in a real browser (scripted-model run, see below): the peer's
+name, origin and the exact request text, before anything is fetched from the
+peer. Full-page shots: [hub start](docs/screenshots/hub-start.png) ·
+[filled basket](docs/screenshots/cart-filled.png) ·
+[zero-key demo](docs/screenshots/hub-zero-key.png) ·
+[Sayur Segar](docs/screenshots/sayur-segar.png) ·
+[Roti Pagi](docs/screenshots/roti-pagi.png) ·
+[Antar Cepat](docs/screenshots/antar-cepat.png).*
 
 ```mermaid
 flowchart LR
@@ -102,7 +116,7 @@ pickup, or to the courier when the goods arrive — this site takes no payment.
 
 | Site | What it is | Agent + tools |
 |---|---|---|
-| `sites/pasarku-hub/` | The market: chat, combined basket, execution stream, receipt | `pasarku_assistant`: `website_get_hub_state`, `website_search_produce`, `website_search_bakery`, `website_quote_delivery`, `website_build_basket`, `website_place_order` (irreversible → confirmation dialog) + partner tools to the three peers |
+| `sites/pasarku-hub/` | The market: chat, combined basket, execution stream, receipt | `pasarku_assistant`: `website_get_hub_state`, `website_search_produce`, `website_search_bakery`, `website_quote_delivery`, `website_build_basket`, `website_place_order` (irreversible → confirmation dialog) + partner tools to the three peers + `pasarku_validator` (second agent in the network: re-checks a receipt's arithmetic before it is presented) |
 | `sites/sayur-segar/` | Vegetable stall: catalog, stock, basket | `sayur_segar` front agent; shared read `get_shop_state` (any caller), shared write `reserve_order` (hub origin only, visitor types details in the peer's own window) |
 | `sites/roti-pagi/` | Bakery: catalog, stock, basket | Same shape as the vegetable stall |
 | `sites/antar-cepat/` | Courier: 6 Pekanbaru zones, tariff, booking | `antar_cepat` front agent; shared reads `get_courier_state` + `get_delivery_quote`, shared write `reserve_delivery` (hub origin only) |
@@ -130,22 +144,26 @@ pickup, or to the courier when the goods arrive — this site takes no payment.
 | Path | What it is |
 |---|---|
 | `sites/` | The four agent websites (each: manifest, network, runtime, site actions, page, tests) |
-| `eval/` | Measurable evidence: 12 scenarios + `npm run eval` + live-browser network-log check |
+| `eval/` | Measurable evidence: 14 scenarios + `npm run eval` + live-browser network-log check + scripted-model peer-load demo (`browser-peer-load/`) + screenshot driver (`browser-shots.mjs`, `mock-router.mjs`) |
 | `scripts/` | `serve.mjs` (static server with CORS headers) and `serve-all.mjs` (all four sites at once) |
 | `data/` | Grounded catalogs + courier tariff (fictional but consistent, realistic Pekanbaru prices) |
 | `docs/screenshots/` | Real browser screenshots of the flow |
-| `HOSTING.md` / `PEER-CONFIG.md` | Hosting validation (1 of 3 production origins live) and the single place where production peer URLs are swapped in |
+| `HOSTING.md` / `PEER-CONFIG.md` | Hosting validation (hub live on GitHub Pages root; 2 peer origins still need the owner to connect them) and the single place where production peer URLs are swapped in |
 | `package.json` | `npm test`, `npm run eval`, `npm run serve` |
 | `.github/workflows/ci.yml` | Build `--check` + tests + eval on every push |
 | `SECURITY.md` / `.env.example` | No keys in this repo; the example env file is empty on purpose |
+| `delete-files.py` / `enable-pages.py` | **Local-only admin scripts, not shipped to the repo** (they are not in git; the QA diff confirmed it). One-off E1 tools: `enable-pages.py` turned GitHub Pages on for this repo, `delete-files.py` deletes repo paths. Both authenticate through the registered `custom.github` credential (surrogate, no secret in the files) and are kept locally only as a record of how the repo was set up. |
+| `/` (repo root) | **Deploy copy of the hub** (`sites/pasarku-hub/`, without `tests/`): the real PasarKu hub served by GitHub Pages at https://rahmatjibran04-byte.github.io/pasarku-agentic-web/ — this replaced the E1 trial page. Re-copy from `sites/pasarku-hub/` after hub changes; see `HOSTING.md`. |
 
 ## Tests + CI
 
 ```shell
-npm test        # 106 Node tests (per action, per site) — all must pass
-npm run eval    # 12 eval scenarios + evidence B1–B7 — all must pass
+npm test        # 107 Node tests (per action, per site) — all must pass
+npm run eval    # 14 eval scenarios + evidence B1–B7 — all must pass
 npm run check   # both, in order
 node eval/network-log.mjs   # optional live-browser B4 check (needs Chrome)
+node eval/browser-peer-load.mjs  # scripted-model peer-load demo in a real browser (MOCK — needs Chrome)
+node eval/browser-shots.mjs     # re-take all screenshots (needs Chrome)
 ```
 
 CI (`.github/workflows/ci.yml`) runs the skill's `build_network.mjs --check`
@@ -154,19 +172,32 @@ for all four networks, then `npm test`, then `npm run eval`, on every push to
 
 ## Known limits — read before judging
 
-- **Localhost only, for now.** Production hosting is 1 of 3 origins live
-  (GitHub Pages, CORS verified). Netlify, Cloudflare Pages, and Vercel still
-  need the owner to connect them — see `HOSTING.md`. Until then, peer URLs
-  are localhost and `PEER-CONFIG.md` is the single place they change.
+- **Localhost only, for now — except the hub.** The hub itself is live on
+  GitHub Pages at https://rahmatjibran04-byte.github.io/pasarku-agentic-web/
+  (repo root now serves the real hub, not the E1 trial page — see
+  `HOSTING.md`). Its three peers are still localhost, so a visitor on the live
+  hub still needs the peers served locally until Netlify, Cloudflare Pages,
+  and Vercel are connected by the owner. Until then, peer URLs are localhost
+  and `PEER-CONFIG.md` is the single place they change.
 - **Orders live only in the browser tab.** There is no server, no database,
   no payment, and no real delivery. An order is a receipt in the tab that
   made it. That is the spec's static-hosting shape, not a bug we hid.
 - **The zero-key demo does not contact the peers.** It uses the hub's own
   copies of the peers' public catalogs and tariffs (tests check they stay
   identical to `data/*.json`). A live peer call needs the keyed assistant and
-  your consent on each card — that path is built, but its live chat has not
-  yet been verified in a real browser with a real key. That verification is
-  QA work (E12), not claimed here.
+  your consent on each card. That path is demonstrated in a real browser with
+  a scripted model and a local mock router — `node
+  eval/browser-peer-load.mjs`, evidence in `eval/browser-peer-load/log.json`
+  (consent card → Allow → peer manifest + network fetched from the second
+  origin → peer answers with its real numbers; the key goes only to the
+  chosen router). It is labelled MOCK there and here: the model is scripted,
+  the key is the sentinel fake key, and a live keyed run still needs Otari
+  credit. That verification is QA work, not claimed here.
+- **The keyed assistant is a two-agent network.** The hub network has
+  `pasarku_assistant` (front agent) and `pasarku_validator` (re-checks a
+  receipt's arithmetic before it is presented). Both declare
+  `allow.sly_data: []` — private context is deny-by-default: no field
+  reaches a peer unless it is named, and none is named (eval S9).
 - **The zero-key parser understands fixed patterns, not free language.** It
   parses quantities, item names, zones, and times with fixed rules; anything
   it cannot parse is reported as "cannot understand", never guessed. A bare
@@ -180,9 +211,9 @@ for all four networks, then `npm test`, then `npm run eval`, on every push to
   reload; a consent card shows only the first 140 characters of the request
   although the partner receives all of it.
 - **With-key timing is unmeasured.** The eval reports the zero-key time it
-  measured (median 0.3 ms for the pure functions) and says plainly that the
-  with-key time needs a key and a browser. Do not quote a with-key time from
-  this repo.
+  measured (under 1 ms for the pure functions; exact medians in
+  `eval/results.json`) and says plainly that the with-key time needs a key
+  and a browser. Do not quote a with-key time from this repo.
 - **Demo data is fictional.** All prices, stock levels, names, and addresses
   are realistic Pekanbaru market prices written for the demo, not data from
   real shops.

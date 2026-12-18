@@ -4,26 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PasarKu — Satu Pesan, Tiga Warung</title>
+<meta name="description" content="PasarKu merangkai satu pesan belanja ke tiga warung Pekanbaru — sayur, roti, dan kurir — dengan persetujuan Anda di tiap langkah.">
+<meta name="theme-color" content="#5b21b6">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/zero-key-ui.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#peers-heading">Lewati ke daftar warung</a>
 <header>
+<p class="hero-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.6 9.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5 9Z"/><path d="M8.5 9 12 3.5 15.5 9"/><path d="M9.5 13v3M14.5 13v3"/></svg>Pasar lokal Pekanbaru · 3 warung, 1 pesan</p>
 <h1>PasarKu</h1>
 <p>Satu pesan belanja, tiga warung: sayur, roti, dan kurir — diurus agen-agen mereka di browser Anda sendiri.</p>
+<p class="hero-actions">
+<a class="hero-cta hero-cta-primary" href="#assistant"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>Tulis pesan belanja</a>
+<a class="hero-cta hero-cta-secondary" href="#zero-key-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5v-7Z"/></svg>Coba demo tanpa key</a>
+</p>
 <p id="hub-facts"></p>
+<ol class="hero-steps" aria-label="Cara kerja PasarKu">
+<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg></span><span class="hero-step-text"><strong>1. Tulis satu pesan</strong>Sebutkan sayur, roti, alamat, dan jam antar dalam satu kalimat.</span></li>
+<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 6 0 2.5 2.5 0 0 0 5 0"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg></span><span class="hero-step-text"><strong>2. Tiga warung bekerja</strong>Agen sayur, roti, dan kurir mengecek stok, harga, dan ongkir.</span></li>
+<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg></span><span class="hero-step-text"><strong>3. Anda setujui, kurir antar</strong>Tidak ada yang jalan tanpa persetujuan Anda di tiap langkah.</span></li>
+</ol>
 </header>
 
 <main>
 <section aria-labelledby="peers-heading">
+<p class="section-kicker">Warung mitra</p>
 <h2 id="peers-heading">Tiga warung yang melayani Anda</h2>
 <p>Warung-warung ini independen — masing-masing punya situs dan agen sendiri. PasarKu hanya merangkai pesanan Anda.</p>
 <div id="peers-list"></div>
 </section>
 
 <section aria-labelledby="cart-heading">
+<p class="section-kicker">Keranjang gabungan</p>
 <h2 id="cart-heading">Keranjang gabungan (<span id="cart-count">0</span> barang)</h2>
 <div id="cart-list"></div>
 <p>Total belanja: <strong id="cart-total">Rp0</strong></p>
@@ -37,6 +52,7 @@
 </section>
 
 <section aria-labelledby="order-heading">
+<p class="section-kicker">Checkout</p>
 <h2 id="order-heading">Pesan gabungan + antar</h2>
 <form id="order-form">
 <label>Nama pemesan
@@ -66,6 +82,7 @@
 </section>
 
 <section aria-labelledby="zero-key-heading">
+<p class="section-kicker section-kicker-green">Tanpa key · tanpa jaringan</p>
 <h2 id="zero-key-heading">Demo tanpa key (deterministik)</h2>
 <p>Tidak punya key LLM? Demo ini tetap jalan: tanpa panggilan model, tanpa key, tanpa request jaringan. Ia memakai fungsi situs yang sama dengan asisten (harga, stok, ongkir), jadi angkanya sama persis.</p>
 <p><strong>Batas jujur:</strong> mode ini tidak menghubungi tiga situs peer — ia memakai salinan data publik mereka di halaman ini. Panggilan peer sungguhan butuh asisten ber-key dan persetujuan Anda di tiap kartu consent.</p>
@@ -82,6 +99,7 @@
 </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+<p class="section-kicker">Asisten ber-key</p>
 <h2 id="assistant-heading">Tanya PasarKu</h2>
 <p>Tulis satu pesan belanja — sayur, roti, dan antar — dan agen-agen tiga warung akan mengurusnya, dengan persetujuan Anda di tiap langkah.</p>
 <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
@@ -98,6 +116,11 @@
 </main>
 
 <footer>
+<ul class="trust-row" aria-label="Jaminan PasarKu">
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.5v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10v-5L12 3Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Persetujuan Anda di tiap langkah</li>
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Harga &amp; ongkir terlihat sebelum setuju</li>
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M17 6l3 3M14 9l2.5 2.5"/></svg>Demo tetap jalan tanpa key</li>
+</ul>
 <p>Data katalog dan tarif di halaman ini adalah data fiktif untuk demo PasarKu (harga pasar Pekanbaru yang realistis, bukan data toko sungguhan). Lihat <a href="../README.md">README</a> repo.</p>
 </footer>
 </body>

@@ -1,57 +1,260 @@
-/* Antar Cepat: plain blue courier styles. */
-body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 860px; padding: 24px; color: #1f2328; background: #f0f7ff; }
-header, section, footer { margin-bottom: 32px; }
-h1 { color: #1e3a8a; margin-bottom: 4px; }
-h2 { color: #1d4ed8; }
-#courier-facts { background: #dbeafe; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; }
-.zone-row { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e5e7eb; flex-wrap: wrap; }
-.zone-area { font-weight: 600; min-width: 180px; }
-.zone-fee { color: #1d4ed8; font-weight: 600; }
-.zone-distance { color: #59636e; }
-input[type="number"], input[type="time"], select { display: block; width: 100%; max-width: 480px; padding: 6px 8px; margin-top: 4px; font: inherit; border: 1px solid #d0d7de; border-radius: 6px; box-sizing: border-box; }
-#quote-button { background: transparent; color: #1e40af; margin-right: 8px; }
-#quote-panel { background: #dbeafe; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; }
-button { background: #1e40af; color: #fff; border: 1px solid #1e40af; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
-button:hover { background: #1d4ed8; }
-label { display: block; margin: 8px 0; font-weight: 600; }
-input[type="text"] { display: block; width: 100%; max-width: 480px; padding: 6px 8px; margin-top: 4px; font: inherit; border: 1px solid #d0d7de; border-radius: 6px; box-sizing: border-box; }
-#page-message { color: #1d4ed8; font-weight: 600; }
-#latest-booking { background: #dbeafe; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; }
+/* Antar Cepat — kurir biru cepat, aksen oranye untuk aksi utama.
+   Satu keluarga dengan hub PasarKu (ungu #7c3aed: pill, fokus, aksen panel asisten),
+   identitas sendiri lewat warna utama, radius, dan tekstur hero.
+   Palet dari design-system search ui-ux-pro-max; teks utama >= 4.5:1,
+   target sentuh >= 44px, fokus terlihat, responsif 375px, reduced-motion. */
+:root {
+  --hub: #7c3aed;
+  --hub-deep: #6d28d9;
+  --bg: #eaf2fe;
+  --ink: #12233f;
+  --muted: #3d5170;
+  --deep: #1e3a8a;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --submit: #c2410c;
+  --submit-hover: #9a3412;
+  --tint: #dbeafe;
+  --border: #93b8f5;
+  --card: #ffffff;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --shadow: 0 1px 2px rgb(20 24 40 / .06), 0 8px 24px -12px rgb(20 24 40 / .18);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 auto; max-width: 960px; padding: 28px 24px 40px;
+  color: var(--ink); background: var(--bg);
+}
+::selection { background: var(--hub); color: #fff; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--hub); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--hub-deep); text-underline-offset: 3px; }
+a:hover { color: var(--hub); }
 
-/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-.assistant { margin-top: 48px; }
+.skip-link {
+  position: absolute; left: 16px; top: -64px; z-index: 10;
+  background: var(--hub-deep); color: #fff; font-weight: 700;
+  padding: 12px 18px; border-radius: 0 0 12px 12px; min-height: 44px;
+  transition: top .18s ease;
+}
+.skip-link:focus { top: 0; color: #fff; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--deep); color: #fff;
+  border-radius: calc(var(--radius-card) + 6px);
+  padding: 34px 34px 28px; margin-bottom: 22px; box-shadow: var(--shadow);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(115deg, transparent 0 34px, rgb(255 255 255 / .07) 34px 40px);
+}
+.hero-art { position: absolute; right: -14px; top: -14px; width: 190px; height: 190px; opacity: .20; z-index: -1; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+  background: var(--hub); color: #fff; font-size: .82rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 999px;
+}
+.eyebrow svg { width: 16px; height: 16px; flex: none; }
+h1 { font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 10px; font-style: italic; }
+.lead { font-size: 1.08rem; max-width: 34em; margin: 0 0 18px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 20px; padding: 0; }
+.hero-chips li {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgb(255 255 255 / .45); border-radius: 999px;
+  padding: 6px 11px; font-size: .87rem; font-weight: 600;
+}
+.hero-chips svg { width: 16px; height: 16px; flex: none; }
+.hero-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.hero-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background: #fff; color: var(--deep); font-weight: 700; text-decoration: none;
+  padding: 9px 18px; border-radius: var(--radius-btn);
+  transition: transform .15s ease, background .15s ease;
+}
+.hero-nav a:hover { background: var(--tint); color: var(--deep); transform: translateY(-1px); }
+#shop-facts, #courier-facts {
+  margin: 0; background: #fff; color: var(--ink);
+  border-left: 6px solid var(--accent); border-radius: 10px; padding: 13px 16px;
+}
+#shop-facts:empty, #courier-facts:empty { display: none; }
+
+/* ---------- Kartu bagian ---------- */
+main > section {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow);
+  padding: 26px 28px; margin-bottom: 22px; scroll-margin-top: 18px;
+}
+main > section > p { color: var(--muted); max-width: 44em; }
+h2 {
+  color: var(--deep); font-size: 1.45rem; line-height: 1.2;
+  letter-spacing: -.01em; margin: 0 0 8px; scroll-margin-top: 18px;
+}
+.h2-icon {
+  display: inline-block; vertical-align: -9px; margin-right: 10px;
+  width: 34px; height: 34px; padding: 7px;
+  background: var(--tint); color: var(--primary); border-radius: 10px;
+}
+#cart-count {
+  background: var(--tint); color: var(--deep); border-radius: 999px;
+  padding: 1px 11px; font-size: .95em;
+}
+
+/* ---------- Katalog / tarif ---------- */
+#catalog-list, #zones-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 14px; margin-top: 18px;
+}
+.catalog-row, .zone-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 16px; background: #fff;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.catalog-row:hover, .zone-row:hover {
+  border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow);
+}
+.catalog-name, .zone-area { font-weight: 700; font-size: 1.05rem; flex: 1 1 100%; }
+.catalog-price, .zone-fee {
+  background: var(--tint); color: var(--deep); font-weight: 800;
+  padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+}
+.zone-fee { font-size: 1.12rem; }
+.catalog-stock, .zone-distance { color: var(--muted); font-size: .92rem; }
+.catalog-stock::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--primary); margin-right: 7px; vertical-align: 1px;
+}
+.zone-distance { border: 1px dashed var(--border); border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.catalog-row input[type="number"] {
+  width: 76px; min-height: 44px; padding: 8px 10px; font: inherit;
+  border: 1.5px solid var(--border); border-radius: 10px; color: var(--ink);
+}
+main > section:not(.assistant) .catalog-row button { flex: 1 1 0; min-width: 0; padding: 10px 6px; font-size: .88rem; }
+
+/* ---------- Keranjang ---------- */
+.cart-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  justify-content: space-between; padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+#cart-list:empty::after {
+  content: "Keranjang masih kosong — tambah barang dari katalog di atas.";
+  display: block; color: var(--muted); padding: 8px 0;
+}
+#cart-total { color: var(--deep); font-size: 1.35rem; }
+#cart-version { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+.cart-row button {
+  background: #fff; color: var(--primary); border: 1.5px solid var(--primary);
+}
+.cart-row button:hover { background: var(--tint); color: var(--deep); }
+
+/* ---------- Form & tombol (di luar panel asisten) ---------- */
+main > section:not(.assistant) label { display: block; margin: 16px 0 0; font-weight: 650; }
+main > section:not(.assistant) input[type="text"],
+main > section:not(.assistant) input[type="number"],
+main > section:not(.assistant) input[type="time"],
+main > section:not(.assistant) select {
+  display: block; width: 100%; max-width: 520px; min-height: 48px;
+  padding: 10px 14px; margin-top: 6px; font: inherit; font-weight: 400;
+  color: var(--ink); background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+main > section:not(.assistant) input::placeholder { color: var(--muted); opacity: 1; }
+main > section:not(.assistant) input:hover,
+main > section:not(.assistant) select:hover { border-color: var(--primary); }
+main > section:not(.assistant) input:focus,
+main > section:not(.assistant) select:focus {
+  border-color: var(--primary); outline: 3px solid var(--hub); outline-offset: 1px;
+}
+/* Input jumlah di kartu katalog bukan field form: kecil, sejajar tombolnya. */
+main > section .catalog-row input[type="number"] {
+  display: inline-block; width: 72px; max-width: 72px; flex: none; margin-top: 0;
+}
+.check-label {
+  display: flex !important; align-items: center; gap: 12px;
+  min-height: 44px; cursor: pointer; font-weight: 600;
+}
+.check-label input[type="checkbox"] { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+main > section:not(.assistant) button, body > dialog button {
+  min-height: 44px; padding: 10px 20px; cursor: pointer; font: inherit; font-weight: 700;
+  background: var(--primary); color: #fff; border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  transition: background .15s ease, transform .15s ease;
+}
+main > section:not(.assistant) button:hover, body > dialog button:hover {
+  background: var(--primary-hover); border-color: var(--primary-hover);
+}
+main > section:not(.assistant) button:active { transform: translateY(1px); }
+main > section:not(.assistant) button[type="submit"] {
+  background: var(--submit); border-color: var(--submit);
+  margin-top: 20px; padding: 12px 28px; font-size: 1.02rem;
+}
+main > section:not(.assistant) button[type="submit"]:hover {
+  background: var(--submit-hover); border-color: var(--submit-hover);
+}
+#quote-button { background: #fff; color: var(--deep); border-color: var(--primary); margin: 20px 10px 0 0; }
+#quote-button:hover { background: var(--tint); color: var(--deep); }
+#page-message { font-weight: 650; }
+#page-message:not(:empty) {
+  background: var(--tint); color: var(--deep);
+  border-left: 6px solid var(--primary); border-radius: 10px; padding: 13px 16px;
+}
+#latest-order, #latest-booking, #quote-panel {
+  background: var(--tint); border-color: var(--primary);
+}
+#latest-order p, #latest-booking p, #quote-panel p { color: var(--ink); font-weight: 600; }
+
+footer { color: var(--muted); font-size: .92rem; text-align: center; padding: 6px 12px 0; }
+footer a { font-weight: 650; padding: 6px 2px; }
+
+/* ---------- Panel asisten (runtime) ---------- */
+.assistant { border-top: 6px solid var(--hub); }
+.assistant-note { font-size: .9rem; }
+#assistant-status {
+  display: inline-block; background: var(--tint); color: var(--deep);
+  border-radius: 999px; padding: 7px 14px; font-size: .92rem; font-weight: 600;
+}
+#assistant-status:empty { display: none; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
    visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
-   --ns-accent also underlines the chat header. */
+   --ns-accent also underlines the chat header: ungu hub PasarKu, pengikat keluarga. */
 #agent-app {
   --ns-font: system-ui, sans-serif;
   --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #1e40af;
-  --ns-accent: #1d4ed8;
-  --ns-border: #d0d7de;
+  --ns-fg: #12233f;
+  --ns-primary: #1d4ed8;
+  --ns-accent: #6d28d9;
+  --ns-border: #93b8f5;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-msgbg: #dbeafe;
+  --ns-muted: #3d5170;
 }
-
 .assistant-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 16px;
-  margin-top: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px; margin-top: 16px;
 }
-
 /* Set the height once the runtime has mounted the chat, so a failed load leaves no
    empty box. */
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
 /* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }
-
+/* Target sentuh panel asisten >= 44px tanpa mengubah tata letak runtime. */
+#agent-app button { min-height: 44px; }
+#agent-app input:not([type="checkbox"]):not([type="radio"]),
+#agent-app select { min-height: 44px; }
 /* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; }
@@ -95,21 +298,44 @@ input[type="text"] { display: block; width: 100%; max-width: 480px; padding: 6px
 /* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
    Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
    wrapped buttons lined up on the left. */
+body > dialog { border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow); color: var(--ink); }
+body > dialog::backdrop { background: rgb(18 20 36 / .55); }
 body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
 body > dialog button { margin-right: 8px; }
 /* site.js's dialog: the details in two columns, and a plain decline button, so the two
    choices do not look the same. */
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px; font: 16px system-ui, sans-serif; }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
 .assistant-review details { margin: 12px 0; }
 .assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.assistant-review .assistant-decline:hover { background: var(--tint); }
 
 @media (max-width: 760px) {
   .assistant-panels { grid-template-columns: 1fr; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
   /* On a phone, each detail goes under its label, so an email is not split. */
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
+}
+@media (max-width: 480px) {
+  body { padding: 14px 14px 32px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero-art { width: 120px; height: 120px; }
+  main > section { padding: 20px 18px; }
+  #catalog-list, #zones-list { grid-template-columns: 1fr; }
+  .hero-nav a { flex: 1 1 auto; justify-content: center; }
+  main > section:not(.assistant) input[type="text"],
+  main > section:not(.assistant) input[type="number"],
+  main > section:not(.assistant) input[type="time"],
+  main > section:not(.assistant) select { max-width: none; }
+  #quote-button { margin-right: 0; }
+  #booking-form button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .catalog-row:hover, .zone-row:hover, .hero-nav a:hover { transform: none; }
 }

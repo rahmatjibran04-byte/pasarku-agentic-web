@@ -5,12 +5,12 @@
 // real courier. Distances are road distances from Pasar Sail, Pekanbaru.
 export class SiteData {
   static ZONES = [
-    { area: "Sukajadi / Senapelan (pusat kota)", distance_km: 2, fee: 8000 },
-    { area: "Marpoyan Damai", distance_km: 5, fee: 12000 },
-    { area: "Tuah Madani / Tampan", distance_km: 8, fee: 18000 },
-    { area: "Binawidya / Panam", distance_km: 11, fee: 24000 },
-    { area: "Rumbai", distance_km: 14, fee: 30000 },
-    { area: "Kulim / Tenayan Raya", distance_km: 17, fee: 36000 },
+    { area: "Pusat Kota", distance_km: 2, fee: 8000 },
+    { area: "Bukit Raya", distance_km: 4.5, fee: 12000 },
+    { area: "Marpoyan Damai", distance_km: 4, fee: 10000 },
+    { area: "Tampan", distance_km: 6, fee: 14000 },
+    { area: "Payung Sekaki", distance_km: 7, fee: 16000 },
+    { area: "Rumbai", distance_km: 9, fee: 20000 },
   ];
 
   static FORMULA = {

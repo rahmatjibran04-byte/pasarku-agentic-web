@@ -21,7 +21,7 @@ export const SCENARIOS = [
       grandTotal: 84000,
       receiptCode: "PK-0001",
       // 2x wortel Rp14.000 + 1x tomat Rp12.000 + 2x tawar putih Rp18.000 = Rp76.000.
-      // Sukajadi 2 km -> Rp8.000. 76.000 + 8.000 = 84.000.
+      // Pusat Kota 2 km -> Rp8.000. 76.000 + 8.000 = 84.000.
     },
   },
   {
@@ -47,11 +47,11 @@ export const SCENARIOS = [
       "1 kg kentang, 1 kg wortel, 2 pcs donat cokelat meses, antar ekspres ke Jl. Tampan No. 8 jam 11 pagi, atas nama Budi Santoso.",
     expected: {
       goodsTotal: 42000,
-      deliveryFee: 23000,
-      grandTotal: 65000,
+      deliveryFee: 19000,
+      grandTotal: 61000,
       receiptCode: "PK-0001",
       // 1x kentang Rp16.000 + 1x wortel Rp14.000 + 2x donat cokelat Rp6.000 =
-      // Rp42.000. Tuah Madani 8 km -> Rp18.000 + ekspres Rp5.000 = Rp23.000.
+      // Rp42.000. Tampan 6 km -> Rp14.000 + ekspres Rp5.000 = Rp19.000.
     },
   },
   {
@@ -60,38 +60,38 @@ export const SCENARIOS = [
     name: "Quote only: Marpoyan Damai for Rp60.000 of goods, no order placed",
     quote: { zone: "Marpoyan Damai", goodsTotal: 60000, express: false },
     expected: {
-      deliveryFee: 12000,
-      // Marpoyan 5 km -> Rp8.000 + 2 x Rp2.000 = Rp12.000. No receipt.
+      deliveryFee: 10000,
+      // Marpoyan 4 km -> Rp8.000 + 1 x Rp2.000 = Rp10.000. No receipt.
     },
   },
   {
     id: "S5",
     kind: "success",
-    name: "Vegetables only, far zone (Rumbai, 14 km)",
+    name: "Vegetables only, far zone (Rumbai, 9 km)",
     message:
       "3 ikat bayam, 2 papan tempe, antar ke Jl. Rumbai No. 12 jam 3 sore, atas nama Budi Santoso.",
     expected: {
       goodsTotal: 27000,
-      deliveryFee: 30000,
-      grandTotal: 57000,
+      deliveryFee: 20000,
+      grandTotal: 47000,
       receiptCode: "PK-0001",
-      // 3x bayam Rp5.000 + 2x tempe Rp6.000 = Rp27.000. Rumbai 14 km ->
-      // Rp8.000 + 11 x Rp2.000 = Rp30.000.
+      // 3x bayam Rp5.000 + 2x tempe Rp6.000 = Rp27.000. Rumbai 9 km ->
+      // Rp8.000 + 6 x Rp2.000 = Rp20.000.
     },
   },
   {
     id: "S6",
     kind: "success",
-    name: "Bread only, mid zone (Binawidya / Panam, 11 km)",
+    name: "Bread only, mid zone (Payung Sekaki, 7 km)",
     message:
       "1 loyang bolu pandan, 2 pcs croissant mentega, antar ke Jl. Panam No. 20 jam 9 pagi, atas nama Budi Santoso.",
     expected: {
       goodsTotal: 59000,
-      deliveryFee: 24000,
-      grandTotal: 83000,
+      deliveryFee: 16000,
+      grandTotal: 75000,
       receiptCode: "PK-0001",
       // 1x bolu pandan Rp35.000 + 2x croissant Rp12.000 = Rp59.000.
-      // Binawidya 11 km -> Rp8.000 + 8 x Rp2.000 = Rp24.000.
+      // Payung Sekaki 7 km -> Rp8.000 + 4 x Rp2.000 = Rp16.000.
     },
   },
   {
@@ -123,7 +123,7 @@ export const SCENARIOS = [
         "1 loaf roti tawar gandum, 1 pack kue sus, antar ke Jl. Samarinda No. 5 jam 5 sore, atas nama Budi Santoso.",
       expected: { goodsTotal: 40000, deliveryFee: 8000, grandTotal: 48000, receiptCode: "PK-0002" },
       // 1x tawar gandum Rp22.000 + 1x kue sus Rp18.000 = Rp40.000.
-      // Sukajadi 2 km -> Rp8.000.
+      // Pusat Kota 2 km -> Rp8.000.
     },
   },
   {

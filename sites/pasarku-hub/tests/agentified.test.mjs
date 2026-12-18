@@ -1102,17 +1102,17 @@ class AgentifiedSiteTest {
   }
 
   /**
-   * Only the three local peer origins are allowed, all three partner tools are
+   * Only the three production peer origins are allowed, all three partner tools are
    * offered, and the hub shares nothing with other sites.
    */
   static async testAllowedPeersAndPartnerTools() {
     const loaded = await AgentifiedSiteTest.load();
     const registry = await AgentifiedSiteTest.registry();
-    // Only the three local peer origins, nothing else.
+    // Only the three production peer origins, nothing else.
     assert.deepEqual(loaded.manifest.allowed_peers, [
-      "http://localhost:8081",
-      "http://[::1]:8082",
-      "http://localhost:8083",
+      "https://pasarku-sayur-segar.netlify.app",
+      "https://pasarku-roti-pagi.pages.dev",
+      "https://pasarku-antar-cepat.vercel.app",
     ]);
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
     // The front agent can call all three partner networks. The raw tool refs are
@@ -1128,9 +1128,9 @@ class AgentifiedSiteTest {
       }
     }
     assert.deepEqual(remotes, [
-      "http://localhost:8081/sayur_segar",
-      "http://[::1]:8082/roti_pagi",
-      "http://localhost:8083/antar_cepat",
+      "https://pasarku-sayur-segar.netlify.app/sayur_segar",
+      "https://pasarku-roti-pagi.pages.dev/roti_pagi",
+      "https://pasarku-antar-cepat.vercel.app/antar_cepat",
     ]);
     for (const name of ["sayur_segar", "roti_pagi", "antar_cepat"]) {
       assert.ok(table.toolByName.get(name), `The front agent has no partner tool ${name}.`);

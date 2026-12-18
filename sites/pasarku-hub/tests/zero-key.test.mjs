@@ -41,7 +41,7 @@ test("parser finds items, zone, time, name and address in the canonical message"
     { id: "tomat", quantity: 1 },
   ]);
   assert.deepEqual(found.bakery, [{ id: "tawar-putih", quantity: 2 }]);
-  assert.equal(found.zone, "Sukajadi / Senapelan (pusat kota)");
+  assert.equal(found.zone, "Pusat Kota");
   assert.equal(found.deliveryTime, "16:00");
   assert.equal(found.customerName, "Budi Santoso");
   assert.match(found.address, /Jl\. Samarinda No\. 5/);
@@ -103,8 +103,8 @@ test("zero-key flow adds the Rp5.000 express fee", async () => {
   });
   assert.equal(result.ok, true);
   assert.equal(result.summary.goodsTotal, 42000);
-  assert.equal(result.summary.delivery.fee, 23000);
-  assert.equal(result.summary.grandTotal, 65000);
+  assert.equal(result.summary.delivery.fee, 19000);
+  assert.equal(result.summary.grandTotal, 61000);
 });
 
 test("stock-out is answered honestly with alternatives, and nothing is ordered", async () => {

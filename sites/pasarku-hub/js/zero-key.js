@@ -41,12 +41,12 @@ const NUMBER_WORDS = {
 
 /** Street/area keywords -> delivery zone (the courier's six zones). */
 const ZONE_KEYWORDS = [
-  { words: ["sukajadi", "senapelan", "pusat kota", "samarinda"], zone: "Sukajadi / Senapelan (pusat kota)" },
+  { words: ["pusat kota", "sukajadi", "senapelan", "samarinda"], zone: "Pusat Kota" },
   { words: ["marpoyan"], zone: "Marpoyan Damai" },
-  { words: ["tampan", "tuah madani"], zone: "Tuah Madani / Tampan" },
-  { words: ["panam", "binawidya"], zone: "Binawidya / Panam" },
+  { words: ["bukit raya"], zone: "Bukit Raya" },
+  { words: ["tampan", "tuah madani"], zone: "Tampan" },
+  { words: ["payung sekaki", "panam", "binawidya"], zone: "Payung Sekaki" },
   { words: ["rumbai"], zone: "Rumbai" },
-  { words: ["kulim", "tenayan"], zone: "Kulim / Tenayan Raya" },
 ];
 
 /**
@@ -206,7 +206,7 @@ export function parseOrderMessage(message) {
     issues.push("Kata \"roti\" saja belum cukup — tulis roti yang mana, contoh: \"roti tawar putih\".");
   }
   if (!zone) {
-    issues.push("Zona antar belum disebut. Tulis alamat atau zonanya, contoh: \"Jl. Samarinda No. 5\" (Sukajadi) atau \"Marpoyan Damai\".");
+    issues.push("Zona antar belum disebut. Tulis alamat atau zonanya, contoh: \"Jl. Samarinda No. 5\" (Pusat Kota) atau \"Marpoyan Damai\".");
   }
   if (!deliveryTime) {
     issues.push("Jam antar belum disebut. Tulis jamnya, contoh: \"jam 4 sore\".");

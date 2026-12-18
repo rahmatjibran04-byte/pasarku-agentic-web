@@ -6,39 +6,35 @@
 // stay identical. Prices are fictional but realistic Pekanbaru prices, written for
 // the demo. Nothing here claims to be real data from a real shop.
 //
-// PEER URLS — LOCALHOST ONLY, FOR THIS PHASE. The three peers are served on
-// different loopback origins so the browser treats them as different sites, like
-// the Marrow Point example. The skill allows http only on localhost, 127.0.0.1
-// and [::1], so with four sites one host is shared: Sayur Segar and Antar Cepat
-// both use localhost, on different ports (8081 and 8083) — different ports are
-// different origins, so consent cards still appear, but the two sites share the
-// key cookie host. Local testing only, with a low-limit key; production hosts
-// are all distinct, so this goes away. Before hosting, replace every URL below
-// partner URLs in pasarku_hub.hocon (tools + link_labels), the origins in
-// agent-manifest.json (allowed_peers), the peer links on this page, and the
-// CALLERS lists in each peer's bridge window — all from the single checklist in
-// PEER-CONFIG.md in the repo. Do not scatter production URLs anywhere else.
+// PEER URLS — PRODUCTION. The three peers are served on their own origins
+// (Sayur Segar on Netlify, Roti Pagi on Cloudflare Pages, Antar Cepat on
+// Vercel), so the browser treats them as different sites and consent cards
+// appear before the hub contacts them. These URLs, the partner URLs in
+// pasarku_hub.hocon (tools + link_labels), the origins in agent-manifest.json
+// (allowed_peers), and the CALLERS lists in each peer's bridge window are kept
+// in sync from the single checklist in PEER-CONFIG.md in the repo. Do not
+// scatter production URLs anywhere else.
 export class HubData {
   static PEERS = [
     {
       name: "Sayur Segar",
       network: "sayur_segar",
-      pageUrl: "http://localhost:8081/",
-      networkUrl: "http://localhost:8081/sayur_segar",
+      pageUrl: "https://pasarku-sayur-segar.netlify.app/",
+      networkUrl: "https://pasarku-sayur-segar.netlify.app/sayur_segar",
       offers: "sayur dan kebutuhan dapur",
     },
     {
       name: "Roti Pagi",
       network: "roti_pagi",
-      pageUrl: "http://[::1]:8082/",
-      networkUrl: "http://[::1]:8082/roti_pagi",
+      pageUrl: "https://pasarku-roti-pagi.pages.dev/",
+      networkUrl: "https://pasarku-roti-pagi.pages.dev/roti_pagi",
       offers: "roti dan kue",
     },
     {
       name: "Antar Cepat",
       network: "antar_cepat",
-      pageUrl: "http://localhost:8083/",
-      networkUrl: "http://localhost:8083/antar_cepat",
+      pageUrl: "https://pasarku-antar-cepat.vercel.app/",
+      networkUrl: "https://pasarku-antar-cepat.vercel.app/antar_cepat",
       offers: "antar belanja ke 6 zona Pekanbaru",
     },
   ];

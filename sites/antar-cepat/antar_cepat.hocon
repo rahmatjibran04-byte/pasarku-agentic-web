@@ -13,8 +13,8 @@
         "description": "Ask about delivery fees to 6 zones in Pekanbaru, and book a delivery with Antar Cepat.",
         "sample_queries": [
             "Berapa ongkir ke Marpoyan Damai untuk belanja Rp60.000?",
-            "Apakah ada gratis ongkir untuk belanja Rp200.000 ke Sukajadi?",
-            "Saya mau pesan antar ke Jl. Samarinda No. 5, Pekanbaru, zona Sukajadi / Senapelan, jam 16:00, total belanja Rp60.000. Nama saya Budi Santoso.",
+            "Apakah ada gratis ongkir untuk belanja Rp200.000 ke Pusat Kota?",
+            "Saya mau pesan antar ke Jl. Samarinda No. 5, Pekanbaru, zona Pusat Kota, jam 16:00, total belanja Rp60.000. Nama saya Budi Santoso.",
             "Berapa ongkir ekspres ke Rumbai untuk belanja Rp100.000?",
             "Bisa antar ke Jakarta?"
         ]

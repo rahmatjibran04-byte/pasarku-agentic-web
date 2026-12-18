@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-12-06T05:37:58.017Z",
+  "startedAt": "2026-12-18T00:53:28.486Z",
   "scenarios": [
     {
       "id": "S1",
       "kind": "success",
       "name": "Canonical weekly order, zero-key, three shops, one receipt",
       "pass": true,
-      "ms": 28,
+      "ms": 26.5,
       "details": "goods Rp76.000, fee Rp8.000, grand Rp84.000, receipt PK-0001, oracle match 100%"
     },
     {
@@ -22,8 +22,8 @@
       "kind": "success",
       "name": "Express delivery adds Rp5.000 on top of the distance fee",
       "pass": true,
-      "ms": 1,
-      "details": "goods Rp42.000, fee Rp23.000, grand Rp65.000, receipt PK-0001, oracle match 100%"
+      "ms": 1.2,
+      "details": "goods Rp42.000, fee Rp19.000, grand Rp61.000, receipt PK-0001, oracle match 100%"
     },
     {
       "id": "S4",
@@ -31,30 +31,30 @@
       "name": "Quote only: Marpoyan Damai for Rp60.000 of goods, no order placed",
       "pass": true,
       "ms": 2,
-      "details": "fee Rp12.000 for Marpoyan Damai, oracle match, no receipt"
+      "details": "fee Rp10.000 for Marpoyan Damai, oracle match, no receipt"
     },
     {
       "id": "S5",
       "kind": "success",
-      "name": "Vegetables only, far zone (Rumbai, 14 km)",
+      "name": "Vegetables only, far zone (Rumbai, 9 km)",
       "pass": true,
-      "ms": 0.9,
-      "details": "goods Rp27.000, fee Rp30.000, grand Rp57.000, receipt PK-0001, oracle match 100%"
+      "ms": 1.2,
+      "details": "goods Rp27.000, fee Rp20.000, grand Rp47.000, receipt PK-0001, oracle match 100%"
     },
     {
       "id": "S6",
       "kind": "success",
-      "name": "Bread only, mid zone (Binawidya / Panam, 11 km)",
+      "name": "Bread only, mid zone (Payung Sekaki, 7 km)",
       "pass": true,
-      "ms": 0.9,
-      "details": "goods Rp59.000, fee Rp24.000, grand Rp83.000, receipt PK-0001, oracle match 100%"
+      "ms": 1.1,
+      "details": "goods Rp59.000, fee Rp16.000, grand Rp75.000, receipt PK-0001, oracle match 100%"
     },
     {
       "id": "S7",
       "kind": "success",
       "name": "Basket edit: set exact quantities, remove with 0, version rises",
       "pass": true,
-      "ms": 1.1,
+      "ms": 0.6,
       "details": "goods Rp12.000, version 2"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "success",
       "name": "Two orders in one tab: codes PK-0001 then PK-0002, basket cleared",
       "pass": true,
-      "ms": 1.2,
+      "ms": 1.4,
       "details": "first PK-0001 Rp84.000, second PK-0002 Rp48.000"
     },
     {
@@ -78,15 +78,15 @@
       "kind": "negative",
       "name": "Peer from a denied origin is refused before any contact",
       "pass": true,
-      "ms": 0.5,
-      "details": "https://toko-asing.example not in allowed_peers (http://localhost:8081, http://[::1]:8082, http://localhost:8083); policy closed; 3 consent labels"
+      "ms": 4.1,
+      "details": "https://toko-asing.example not in allowed_peers (https://pasarku-sayur-segar.netlify.app, https://pasarku-roti-pagi.pages.dev, https://pasarku-antar-cepat.vercel.app); policy closed; 3 consent labels"
     },
     {
       "id": "N2",
       "kind": "negative",
       "name": "Invalid network is rejected with a visible error, not run",
       "pass": true,
-      "ms": 1.2,
+      "ms": 1.4,
       "details": "validation errors: Network 'tools' array must not be empty. No front-man agent found.; unknown name resolves to nothing; malformed JSON throws"
     },
     {
@@ -110,17 +110,17 @@
       "kind": "negative",
       "name": "Stock-out is answered honestly ('tidak tersedia' + alternative), nothing ordered",
       "pass": true,
-      "ms": 1.1,
+      "ms": 1.2,
       "details": "Cabai Rawit Merah tidak tersedia dalam jumlah 50 — stok tinggal 12. Alternatif yang tersedia: Daun Bawang Rp3.000/ikat, Kangkung Rp4.000/ikat."
     }
   ],
   "evidence": {
     "B2": {
-      "zeroKeyMsMedian": 0.3,
+      "zeroKeyMsMedian": 0.4,
       "zeroKeyMsRuns": [
-        0.4,
+        0.5,
         0.3,
-        0.2
+        0.4
       ],
       "withKeyMs": null,
       "withKeyNote": "NOT MEASURED: needs a real key and a live browser; this runner has neither. Do not quote a with-key time until QA (E12) measures it in a browser."
@@ -135,17 +135,17 @@
       "peersTotal": 3,
       "peers": [
         {
-          "networkUrl": "http://localhost:8081/sayur_segar",
+          "networkUrl": "https://pasarku-sayur-segar.netlify.app/sayur_segar",
           "label": "Sayur Segar",
           "originAllowed": true
         },
         {
-          "networkUrl": "http://[::1]:8082/roti_pagi",
+          "networkUrl": "https://pasarku-roti-pagi.pages.dev/roti_pagi",
           "label": "Roti Pagi",
           "originAllowed": true
         },
         {
-          "networkUrl": "http://localhost:8083/antar_cepat",
+          "networkUrl": "https://pasarku-antar-cepat.vercel.app/antar_cepat",
           "label": "Antar Cepat",
           "originAllowed": true
         }
@@ -176,11 +176,11 @@
     "B7": {
       "method": "Automated dry-run: node scripts/serve.mjs + fetch / and /agent-manifest.json (the README quickstart's own commands). Not a stranger test — that is QA (E12).",
       "seconds": 0.2,
-      "firstByteMs": 237.2,
+      "firstByteMs": 242.5,
       "pageOk": true,
       "manifestOk": true,
       "pass": true,
-      "summary": "serve + front page + manifest in 0.2s (first byte 237.2 ms); page OK, manifest OK"
+      "summary": "serve + front page + manifest in 0.2s (first byte 242.5 ms); page OK, manifest OK"
     },
     "B1": {
       "passed": 14,
@@ -188,5 +188,5 @@
     }
   },
   "allPass": true,
-  "finishedAt": "2026-12-06T05:37:58.394Z"
+  "finishedAt": "2026-12-18T00:53:28.806Z"
 }

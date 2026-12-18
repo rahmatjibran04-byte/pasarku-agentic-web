@@ -17,9 +17,9 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/sayur_segar": "Sayur Segar",
-    "http://[::1]:8082/roti_pagi": "Roti Pagi",
-    "http://localhost:8083/antar_cepat": "Antar Cepat"
+    "https://pasarku-sayur-segar.netlify.app/sayur_segar": "Sayur Segar",
+    "https://pasarku-roti-pagi.pages.dev/roti_pagi": "Roti Pagi",
+    "https://pasarku-antar-cepat.vercel.app/antar_cepat": "Antar Cepat"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,9 +49,9 @@
       },
       "instructions": "\nYou are the assistant on the {site_name} website. You take one shopping message and arrange vegetables, bread and delivery from three independent shops, with one combined basket and one receipt.\n{grounding_rules}\nHow to work:\n- Answer in Indonesian, prices in rupiah (Rp).\n- First read the basket with website_get_hub_state. Confirm live stock and prices with the partners before building the basket: vegetables with sayur_segar, bread with roti_pagi, the fee with antar_cepat. If a partner's answer differs, say so and use it.\n- Build the basket with website_build_basket, using ids from website_search_produce and website_search_bakery. Work out the fee with website_quote_delivery.\n- To order, first read the basket with website_get_hub_state, then ask for any missing name, address, delivery zone or delivery time before calling website_place_order.\n- Ask pasarku_validator to re-check a receipt before you present it, and report what it says.\n- Offer to reserve the order at each shop too: when the visitor agrees, ask that shop — the visitor types their own details in its window.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "http://localhost:8081/sayur_segar",
-        "http://[::1]:8082/roti_pagi",
-        "http://localhost:8083/antar_cepat",
+        "https://pasarku-sayur-segar.netlify.app/sayur_segar",
+        "https://pasarku-roti-pagi.pages.dev/roti_pagi",
+        "https://pasarku-antar-cepat.vercel.app/antar_cepat",
         "pasarku_validator"
       ],
       "allow": {

@@ -100,7 +100,7 @@ consent cards appear — exactly like the Marrow Point example in the spec repo.
 | 1 × Tomat (Sayur Segar) | Rp12.000/kg | Rp12.000 |
 | 2 × Roti Tawar Putih (Roti Pagi) | Rp18.000/loaf | Rp36.000 |
 | Goods total | | **Rp76.000** |
-| Delivery, Sukajadi 2 km (Antar Cepat) | Rp8.000 for the first 3 km | **Rp8.000** |
+| Delivery, Pusat Kota 2 km (Antar Cepat) | Rp8.000 for the first 3 km | **Rp8.000** |
 | **Grand total** | | **Rp84.000** |
 
 Delivery to Budi Santoso, Jl. Samarinda No. 5, at 16:00 WIB. Pay at the shops on

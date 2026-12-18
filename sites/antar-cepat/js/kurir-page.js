@@ -106,6 +106,12 @@ export class KurirPage {
     if (!quote.ok) {
       return quote;
     }
+    const optional = {};
+    for (const [key, max] of [["phone", 20], ["pickupShop", 120], ["note", 300], ["paymentMethod", 20]]) {
+      if (typeof args[key] === "string" && args[key].trim() !== "") {
+        optional[key] = args[key].trim().slice(0, max);
+      }
+    }
     return {
       ok: true,
       quote: quote,
@@ -114,6 +120,7 @@ export class KurirPage {
       deliveryTime: args.deliveryTime,
       express: args.express === true,
       goodsTotal: args.goodsTotal,
+      ...optional,
     };
   }
 
@@ -132,6 +139,10 @@ export class KurirPage {
       goodsTotal: check.goodsTotal,
       name: check.name,
       address: check.address,
+      ...(check.phone ? { phone: check.phone } : {}),
+      ...(check.pickupShop ? { pickupShop: check.pickupShop } : {}),
+      ...(check.note ? { note: check.note } : {}),
+      ...(check.paymentMethod ? { paymentMethod: check.paymentMethod } : {}),
     };
     this.latestBooking = booking;
     this.latestQuote = check.quote;

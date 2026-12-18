@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Antar Cepat, Kurir Pekanbaru</title>
-<meta name="claude:search" content="Halaman layanan kurir antar barang di Pekanbaru, bagian dari PasarKu. Pilih zona tujuan di peta skematis, hitung ongkir langsung, lalu pesan antar atau tanya asisten tarif. Tampilannya biru tua dan kuning seperti aplikasi ojek dan kurir online.">
+<meta name="claude:search" content="Halaman layanan kurir antar barang di Pekanbaru, bagian dari PasarKu. Pilih zona tujuan di peta skematis, hitung ongkir langsung, lalu pesan antar atau tanya asisten tarif. Form pesanan memuat nomor HP, nama toko, dan pilihan bayar tunai atau transfer. Tampilannya biru tua dan kuning, ceria seperti aplikasi ojek dan kurir online.">
 <meta name="theme-color" content="#10224a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +122,23 @@ td:first-child{font-weight:700}
 .pal{display:flex;gap:9px;align-items:center}.pal button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0}.pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--yellow)}
 .wa{background:#0f7a3d;color:#fff}.waask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--line)}.waask .btn{min-height:46px}
 .ft{display:flex;align-items:center;gap:8px}
+body{overflow-x:hidden}
+.hero{background:radial-gradient(60% 70% at 88% 6%,rgba(255,201,51,.24),transparent 60%),radial-gradient(50% 60% at 0 100%,rgba(100,150,255,.25),transparent 60%),var(--hero);position:relative;overflow:hidden;padding-bottom:0}
+.y{box-shadow:0 5px 0 #b88a00}.y:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b88a00}.y:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+.g:hover{background:rgba(255,255,255,.12)}
+.mapcard{position:relative}.stk{position:absolute;right:14px;top:-16px;background:var(--yellow);color:#10224a;font:800 .85rem var(--bd);padding:8px 14px;border-radius:12px;transform:rotate(4deg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.road{margin-top:36px}.road svg{display:block;width:100%;height:auto}
+.sc{animation:drive 3.8s cubic-bezier(.2,.7,.2,1) forwards}@keyframes drive{from{transform:translateX(-170px)}to{transform:translateX(560px)}}
+.strip{background:var(--yellow);color:#10224a;overflow:hidden;transform:rotate(-1.4deg);margin:-14px -12px 0;padding:12px 0;position:relative;z-index:2;font:800 1rem var(--bd)}
+.mq{display:flex;width:max-content;animation:mq 30s linear infinite}.mq span{white-space:nowrap;padding-right:44px}@keyframes mq{to{transform:translateX(-50%)}}
+section#tarif{background:var(--sky);border-radius:36px;padding:44px 30px 34px;margin-top:84px}
+.rates{background:var(--card)}.rates i{font-style:normal;font-size:1.6rem;display:block;margin-bottom:4px}
+.form,.tk,.chat{border-radius:30px;box-shadow:0 22px 40px -28px rgba(16,34,74,.55)}
+.tk{border-top:10px solid var(--yellow)}.form{border-top:10px solid var(--ink)}
+.ck:has(input:checked){border-color:var(--ink);background:var(--sky)}
+.pay{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.pay legend{padding:0;margin-bottom:6px}
+@media(max-width:520px){.pay{grid-template-columns:1fr}section#tarif{padding:34px 18px 26px}}
+@media(prefers-reduced-motion:reduce){.mq,.sc{animation:none}.sc{transform:translateX(560px)}}
 footer{margin-top:84px;background:var(--hero);color:#b9c6ea;padding:34px 0 40px;font-size:.9rem}
 footer b{color:#fff;font-family:var(--bd);font-size:1.1rem}
 @media(max-width:860px){.hg,.ord{grid-template-columns:1fr}.hero{border-radius:0 0 28px 28px}.steps{grid-template-columns:1fr;gap:26px}.steps li::after{display:none}.part{display:none}.links{margin-left:0;width:100%;overflow-x:auto}}
@@ -166,6 +183,7 @@ body>dialog button{margin-right:8px}
 .assistant-review pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .assistant-review .assistant-decline{background:transparent;color:inherit;border:1.5px solid currentColor}
 @media(max-width:760px){.assistant-panels{grid-template-columns:1fr}#agent-app.ns-composed-app [data-ns-slot="chat"]{height:600px}.assistant-review dl{grid-template-columns:1fr;gap:0}.assistant-review dd{margin-bottom:8px}}
+
 </style>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="site.js"></script>
@@ -177,7 +195,7 @@ body>dialog button{margin-right:8px}
   <nav class="top" aria-label="Navigasi utama">
    <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ffc933"/><path d="M9 17h14m-5-6 6 6-6 6" fill="none" stroke="#10224a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Antar Cepat</a>
    <span class="part"><svg class="pm" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#ff7a45"/><path d="M6 10h12l-1.3 7.2a1.5 1.5 0 0 1-1.5 1.3H8.8a1.5 1.5 0 0 1-1.5-1.3L6 10zm3-1.5 2-3m4 3-2-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bagian dari <b>PasarKu</b></span>
-   <div class="links"><a href="#tarif">Tarif</a><a href="#pesan">Pesan antar</a><a href="#assistant">Tanya asisten</a></div>
+   <div class="links"><a href="#tarif">Tarif</a><a href="#pesan">Pesan antar</a><a href="#asisten">Tanya asisten</a></div>
    <div class="pal" id="pal" role="group" aria-label="Pilih warna tampilan"></div>
   </nav>
   <div class="hg">
@@ -185,17 +203,18 @@ body>dialog button{margin-right:8px}
     <h1>Dari warung ke pintu rumah, kurang dari satu jam.</h1>
     <p class="lead">Kurir Pekanbaru mengambil barang di warung atau toko, lalu mengantarnya ke alamat tujuan di 6 zona kota.</p>
     <div class="cta"><a class="btn y" href="#pesan">Pesan antar</a><a class="btn g" href="#tarif">Lihat tarif</a></div>
-    <ul class="facts"><li>6 zona kota</li><li>Ekspres kurang dari 1 jam</li><li>Antar 08.00 sampai 20.00 WIB</li></ul>
+    <ul class="facts"><li>📍 6 zona kota</li><li>⚡ Ekspres kurang dari 1 jam</li><li>🕗 Antar 08.00 sampai 20.00 WIB</li></ul>
    </div>
    <div class="mapcard">
-    <h2>Pilih zona tujuan</h2>
+    <span class="stk">Hijau = gratis ongkir</span><h2>Pilih zona tujuan</h2>
     <p class="sub">Ketuk titik di peta. Area hijau gratis ongkir untuk belanja Rp150.000 ke atas.</p>
     <div id="map"></div>
     <div class="mi" aria-live="polite"><div><b id="mz"></b><span id="mk"></span></div><strong id="mp"></strong><button class="btn" id="go" type="button">Pesan ke zona ini</button></div>
    </div>
   </div>
  </div>
-</header>
+<div class="road" aria-hidden="true"><svg viewBox="0 0 1000 96"><path d="M0 96V58H50V38H90V62H140V30H190V54H240V42H300V64H360V34H410V56H470V40H520V60H580V32H640V56H700V44H760V62H820V36H880V54H940V42H1000V96Z" fill="rgba(255,255,255,.08)"/><rect y="74" width="1000" height="22" fill="rgba(0,0,0,.35)"/><path d="M0 85H1000" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="16 14"/><g class="sc"><circle cx="24" cy="61" r="13" fill="#0b1226" stroke="#fff" stroke-width="3"/><circle cx="96" cy="61" r="13" fill="#0b1226" stroke="#fff" stroke-width="3"/><path d="M28 58h34q6 0 9-7l7-14h9" fill="none" stroke="#ff7a45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 37l8 22M80 36h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="36" y="44" width="28" height="8" rx="4" fill="#fff"/><circle cx="52" cy="22" r="7" fill="#ffc933"/><path d="M52 30l-3 16 11 11M52 33l28 3" fill="none" stroke="#ffc933" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="24" width="26" height="22" rx="4" fill="#ffc933" stroke="#10224a" stroke-width="2"/><path d="M8 32h26" stroke="#10224a" stroke-width="2"/></g></svg></div></header>
+<div class="strip" aria-hidden="true"><div class="mq"><span>🎁 Gratis ongkir belanja Rp150.000 ke atas</span><span>⚡ Ekspres kurang dari 1 jam</span><span>🛵 Ambil dari warung atau toko</span><span>🏠 Antar ke 6 zona kota</span><span>🎁 Gratis ongkir belanja Rp150.000 ke atas</span><span>⚡ Ekspres kurang dari 1 jam</span><span>🛵 Ambil dari warung atau toko</span><span>🏠 Antar ke 6 zona kota</span></div></div>
 
 <main id="main" class="wrap">
  <section id="pesan" aria-labelledby="h-pesan">
@@ -203,13 +222,16 @@ body>dialog button{margin-right:8px}
   <p class="intro">Isi data di bawah. Rincian ongkir di sebelah kanan ikut berubah selama Anda mengetik.</p>
   <div class="ord">
    <form class="form" id="form" novalidate>
-    <div class="f"><label for="nm">Nama pemesan</label><input id="nm" autocomplete="name" placeholder="Contoh: Rina Marlina"><span class="er" id="e-nm"></span></div>
+    <div class="row"><div class="f"><label for="nm">Nama pemesan</label><input id="nm" autocomplete="name" placeholder="Contoh: Rina Marlina"><span class="er" id="e-nm"></span></div><div class="f"><label for="hp">Nomor HP penerima</label><input id="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890"><span class="er" id="e-hp"></span></div></div>
+    <div class="f"><label for="sh">Ambil barang di (nama warung atau toko)</label><input id="sh" placeholder="Contoh: Warung Bu Ani, Jl. Soekarno-Hatta"><span class="er" id="e-sh"></span></div>
     <div class="f"><label for="ad">Alamat tujuan</label><textarea id="ad" autocomplete="street-address" placeholder="Nama jalan, nomor rumah, patokan"></textarea><span class="er" id="e-ad"></span></div>
     <div class="row">
      <div class="f"><label for="zn">Zona tujuan</label><select id="zn"></select></div>
      <div class="f"><label for="tm">Jam antar (08:00 sampai 20:00 WIB)</label><input id="tm" type="time" min="08:00" max="20:00" value="12:00"><span class="er" id="e-tm"></span></div>
     </div>
     <div class="f"><label for="bel">Total belanja yang diantar (Rp)</label><input id="bel" inputmode="numeric" placeholder="Contoh: 150.000" autocomplete="off"><span class="er" id="e-bel"></span></div>
+    <div class="f"><label for="nt">Catatan untuk kurir (boleh kosong)</label><textarea id="nt" placeholder="Contoh: titip ke satpam, jangan bunyikan bel"></textarea></div>
+    <fieldset class="pay"><legend class="lb">Cara bayar</legend><label class="ck"><input type="radio" name="pay" value="Tunai" checked><div><b>💵 Tunai</b><span>Bayar ke kurir saat barang tiba</span></div></label><label class="ck"><input type="radio" name="pay" value="Transfer"><div><b>🏦 Transfer</b><span>Detail rekening dikirim admin lewat WhatsApp</span></div></label></fieldset>
     <label class="ck"><input type="checkbox" id="ex"><div><b>Antar ekspres</b><span>Sampai kurang dari 1 jam, tambah Rp5.000</span></div></label>
     <button class="btn y" type="submit">Pesan antar</button>
     <div id="done" aria-live="polite"></div>
@@ -222,10 +244,10 @@ body>dialog button{margin-right:8px}
   <h2 class="h2" id="h-tarif">Tarif per zona</h2>
   <p class="intro">Tarif dihitung dari jarak. Tidak ada biaya tersembunyi, semua tampil sebelum Anda memesan.</p>
   <div class="rates">
-   <div><strong>Rp8.000</strong><span>untuk 3 km pertama</span></div>
-   <div><strong>+Rp2.000</strong><span>untuk setiap km berikutnya</span></div>
-   <div><strong>Gratis ongkir</strong><span>belanja minimal Rp150.000 dan jarak maksimal 5 km</span></div>
-   <div><strong>+Rp5.000</strong><span>antar ekspres, kurang dari 1 jam</span></div>
+   <div><i>🛵</i><strong>Rp8.000</strong><span>untuk 3 km pertama</span></div>
+   <div><i>📏</i><strong>+Rp2.000</strong><span>untuk setiap km berikutnya</span></div>
+   <div><i>🎁</i><strong>Gratis ongkir</strong><span>belanja minimal Rp150.000 dan jarak maksimal 5 km</span></div>
+   <div><i>⚡</i><strong>+Rp5.000</strong><span>antar ekspres, kurang dari 1 jam</span></div>
   </div>
   <div class="tw"><table><thead><tr><th>Zona</th><th>Jarak</th><th>Ongkir reguler</th><th>Ongkir ekspres</th><th>Gratis ongkir</th><th><span class="sr" style="position:absolute;left:-999px">Aksi</span></th></tr></thead><tbody id="tb"></tbody></table></div>
  </section>
@@ -233,13 +255,13 @@ body>dialog button{margin-right:8px}
  <section aria-labelledby="h-cara">
   <h2 class="h2" id="h-cara">Cara kerjanya</h2>
   <ol class="steps">
-   <li><h3>Pesan dan pilih zona</h3><p>Isi alamat dan jam antar. Ongkir langsung terlihat.</p></li>
-   <li><h3>Kurir ambil barang</h3><p>Kurir datang ke warung atau toko untuk mengambil belanja Anda.</p></li>
-   <li><h3>Sampai di tujuan</h3><p>Barang diantar ke alamat pada jam yang Anda pilih, atau kurang dari 1 jam untuk ekspres.</p></li>
+   <li><h3>🛍️ Pesan dan pilih zona</h3><p>Isi alamat dan jam antar. Ongkir langsung terlihat.</p></li>
+   <li><h3>🛵 Kurir ambil barang</h3><p>Kurir datang ke warung atau toko untuk mengambil belanja Anda.</p></li>
+   <li><h3>🏠 Sampai di tujuan</h3><p>Barang diantar ke alamat pada jam yang Anda pilih, atau kurang dari 1 jam untuk ekspres.</p></li>
   </ol>
  </section>
 
- <section id="assistant" aria-labelledby="h-as">
+ <section id="asisten" aria-labelledby="h-as">
   <h2 class="h2" id="h-as">Tanya Antar Cepat</h2>
   <p class="intro">Tanya tarif antar ke zona Anda. Contoh: “ongkir ke Tampan belanja 200rb”.</p>
   <div class="chat">
@@ -312,23 +334,26 @@ function err(id,msg,field){$('#e-'+id).textContent=msg;const f=$('#'+(field||id)
 $('#form').addEventListener('submit',e=>{
  e.preventDefault();$('#done').innerHTML='';
  const nm=$('#nm').value.trim(),ad=$('#ad').value.trim(),tm=$('#tm').value,b=bel();
+ const hp=$('#hp').value.replace(/[\s-]/g,''),sh=$('#sh').value.trim(),nt=$('#nt').value.trim(),pay=(document.querySelector('input[name=pay]:checked')||{}).value||'Tunai';
  let ok=true;
  ok=err('nm',nm?'':'Tulis nama pemesan agar kurir tahu siapa penerimanya.')&&ok;
+ ok=err('hp',/^(\+62|62|0)8\d{7,11}$/.test(hp)?'':'Tulis nomor HP penerima yang aktif, contoh 0812 3456 7890.')&&ok;
+ ok=err('sh',sh?'':'Tulis nama warung atau toko tempat kurir mengambil barang.')&&ok;
  ok=err('ad',ad.length>=8?'':'Tulis alamat lengkap, minimal nama jalan dan patokan.')&&ok;
  ok=err('tm',!tm?'Pilih jam antar.':(tm<'08:00'||tm>'20:00')?'Kurir mengantar pukul 08.00 sampai 20.00 WIB. Pilih jam dalam rentang itu.':'')&&ok;
  ok=err('bel',b>0?'':'Isi total belanja yang diantar, contoh 150.000.')&&ok;
  if(!ok){const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}
  const c=calc(cur,b,$('#ex').checked),d=document.createElement('div');d.className='done';
+ const p1=document.createElement('p');p1.textContent='Pesanan diterima, '+nm+'.';
  let kode='AC-'+(1000+Math.floor(Math.random()*9000));
  const page=globalThis.__antarCepatPage;
- if(page){const r=page.submitBooking({customerName:nm,address:ad,zone:Z[cur].n,deliveryTime:tm,goodsTotal:b,express:$('#ex').checked});if(r&&r.ok)kode=r.booking.code;}
- const p1=document.createElement('p');p1.textContent='Pesanan diterima, '+nm+'.';
- const p2=document.createElement('p');p2.textContent='Kode '+kode+'. Ongkir '+rp(c.ongkir)+' ke zona '+Z[cur].n+'. Tekan tombol di bawah untuk mengirim pesanan ke kurir lewat WhatsApp.';
- const msg=`Halo Antar Cepat, saya ${nm}.\nPesan antar ke zona ${Z[cur].n} jam ${tm.replace(':','.')} WIB${$('#ex').checked?' (ekspres)':''}.\nAlamat: ${ad}\nBelanja ${rp(b)}, ongkir ${rp(c.ongkir)}.`;
+ if(page){const r=page.submitBooking({customerName:nm,address:ad,zone:Z[cur].n,deliveryTime:tm,goodsTotal:b,express:$('#ex').checked,phone:hp,pickupShop:sh,note:nt,paymentMethod:pay});if(r&&r.ok)kode=r.booking.code;}
+ const p2=document.createElement('p');p2.textContent='Kode '+kode+'. Ongkir '+rp(c.ongkir)+' ke zona '+Z[cur].n+'. Bayar '+pay+(pay==='Tunai'?' ke kurir saat barang tiba':' lewat transfer, detail rekening dikirim admin lewat WhatsApp')+'. Tekan tombol di bawah untuk mengirim pesanan ke kurir lewat WhatsApp.';
+ const msg=`Halo Antar Cepat, saya ${nm}.\nPesan antar ke zona ${Z[cur].n} jam ${tm.replace(':','.')} WIB${$('#ex').checked?' (ekspres)':''}.\nAlamat: ${ad}\nBelanja ${rp(b)}, ongkir ${rp(c.ongkir)}.\nAmbil di: ${sh}\nHP penerima: ${hp}\nBayar: ${pay}${nt?'\nCatatan: '+nt:''}`;
  const a=document.createElement('a');a.className='btn wa';a.textContent='Kirim pesanan lewat WhatsApp';a.href=waLink(msg);a.target='_blank';a.rel='noopener';
  d.append(p1,p2,a);$('#done').append(d);
 });
-['nm','ad','tm','bel'].forEach(k=>$('#'+k).addEventListener('input',()=>err(k,'')));
+['nm','hp','sh','ad','tm','bel'].forEach(k=>$('#'+k).addEventListener('input',()=>err(k,'')));
 $('#bel').addEventListener('input',e=>{const v=bel();e.target.value=v?v.toLocaleString('id-ID'):'';ticket()});
 $('#tm').addEventListener('input',ticket);$('#ex').addEventListener('change',ticket);
 $('#zn').innerHTML=Z.map((z,i)=>`<option value="${i}">${z.n} (${z.km} km)</option>`).join('');

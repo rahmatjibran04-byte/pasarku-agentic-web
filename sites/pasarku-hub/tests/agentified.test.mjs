@@ -302,11 +302,11 @@ class AgentifiedSiteTest {
    * :return: The arguments.
    */
   static irreversibleArguments(state) {
-    // Delivery to Sukajadi / Senapelan (2 km) for goods worth Rp46.000: fee Rp8.000.
+    // Delivery to Pusat Kota (2 km) for goods worth Rp46.000: fee Rp8.000.
     return {
       customerName: "Test Visitor",
       address: "Jl. Samarinda No. 5, Pekanbaru",
-      deliveryZone: "Sukajadi / Senapelan (pusat kota)",
+      deliveryZone: "Pusat Kota",
       deliveryTime: "16:00",
       express: false,
       expectedVersion: state.basket.version,
@@ -672,14 +672,14 @@ class AgentifiedSiteTest {
     assert.ok(content.exact.includes(IRREVERSIBLE_ACTION));
     // The dialog uses the call's arguments, and amounts worked out by hand:
     // 2 kg wortel (Rp28.000) + 1 loaf tawar-putih (Rp18.000) = Rp46.000 goods,
-    // delivery to Sukajadi (2 km) Rp8.000, grand total Rp54.000.
+    // delivery to Pusat Kota (2 km) Rp8.000, grand total Rp54.000.
     const args = AgentifiedSiteTest.irreversibleArguments(before);
     assert.equal(content.details["Sayur"], "2 x Wortel (Rp28.000)");
     assert.equal(content.details["Roti"], "1 x Roti Tawar Putih (Rp18.000)");
-    assert.equal(content.details["Biaya antar"], "Rp8.000 ke Sukajadi / Senapelan (pusat kota) (2 km)");
+    assert.equal(content.details["Biaya antar"], "Rp8.000 ke Pusat Kota (2 km)");
     assert.equal(content.details["Total belanja"], "Rp46.000");
     assert.equal(content.details["Total bayar"], "Rp54.000");
-    assert.equal(content.details["Zona"], "Sukajadi / Senapelan (pusat kota)");
+    assert.equal(content.details["Zona"], "Pusat Kota");
     assert.equal(content.details["Jam antar"], "16:00 WIB");
     assert.equal(content.details["Nama"], args.customerName);
     assert.equal(content.details["Alamat"], args.address);
@@ -942,7 +942,7 @@ class AgentifiedSiteTest {
     // same basket first; an order cannot be undone to free the basket again.
     document.getElementById("order-name").value = "Test Visitor";
     document.getElementById("order-address").value = "Jl. Samarinda No. 5, Pekanbaru";
-    document.getElementById("order-zone").value = "Sukajadi / Senapelan (pusat kota)";
+    document.getElementById("order-zone").value = "Pusat Kota";
     document.getElementById("order-time").value = "16:00";
     document.getElementById("order-note").value = "";
     document.getElementById("order-form").dispatch("submit");
@@ -1058,7 +1058,7 @@ class AgentifiedSiteTest {
     // The delivery fee for that basket to Marpoyan Damai (5 km) is Rp12.000.
     const quoteEntry = await AgentifiedSiteTest.tool(loaded, ctx, "quote_delivery");
     const quote = await dispatchToolCall(ctx, quoteEntry, { zone: "Marpoyan Damai" }, null, []);
-    assert.equal(quote.result.fee, 12000);
+    assert.equal(quote.result.fee, 10000);
     await AgentifiedSiteTest.clearBasket(registry);
   }
 
@@ -1224,7 +1224,7 @@ class AgentifiedSiteTest {
 
   /**
    * Search finds items by name in each shop's catalog, and the quote works out
-   * the fee from the tariff: Marpoyan Damai (5 km) is Rp12.000, Sukajadi (2 km)
+   * the fee from the tariff: Marpoyan Damai (4 km) is Rp10.000, Pusat Kota (2 km)
    * with goods Rp160.000 is free, and express adds Rp5.000.
    */
   static async testSearchAndQuoteReads() {
@@ -1240,12 +1240,12 @@ class AgentifiedSiteTest {
     assert.equal(allBakery.result.items.length, 12);
     const quoteEntry = await AgentifiedSiteTest.tool(loaded, ctx, "quote_delivery");
     const marpoyan = await dispatchToolCall(ctx, quoteEntry, { zone: "Marpoyan Damai", goodsTotal: 60000 }, null, []);
-    assert.equal(marpoyan.result.fee, 12000);
-    const free = await dispatchToolCall(ctx, quoteEntry, { zone: "Sukajadi / Senapelan (pusat kota)", goodsTotal: 160000 }, null, []);
+    assert.equal(marpoyan.result.fee, 10000);
+    const free = await dispatchToolCall(ctx, quoteEntry, { zone: "Pusat Kota", goodsTotal: 160000 }, null, []);
     assert.equal(free.result.fee, 0);
     assert.equal(free.result.freeDelivery, true);
     const express = await dispatchToolCall(ctx, quoteEntry, { zone: "Marpoyan Damai", goodsTotal: 60000, express: true }, null, []);
-    assert.equal(express.result.fee, 17000);
+    assert.equal(express.result.fee, 15000);
     // Reads change nothing.
     const before = await AgentifiedSiteTest.readState(registry);
     await dispatchToolCall(ctx, quoteEntry, { zone: "Marpoyan Damai", goodsTotal: 60000 }, null, []);

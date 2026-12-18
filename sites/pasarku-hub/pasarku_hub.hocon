@@ -4,12 +4,12 @@
 #   node SKILL_DIR/scripts/build_network.mjs pasarku_hub.hocon --manifest agent-manifest.json
 # SKILL_DIR is the folder of the agentify-website skill.
 #
-# PARTNER URLS — LOCALHOST ONLY, FOR THIS PHASE. The three peers are served on
-# different loopback origins so the browser treats them as different sites, like
-# the Marrow Point example. Before hosting, replace the three URLs below (tools
-# and link_labels) AND the origins in agent-manifest.json (allowed_peers) AND the
-# peer links in js/hub-data.js AND the CALLERS lists in each peer's bridge window
-# — all from the single checklist in PEER-CONFIG.md in the repo.
+# PARTNER URLS — PRODUCTION. The three peers are served on their own origins
+# (Sayur Segar on Netlify, Roti Pagi on Cloudflare Pages, Antar Cepat on
+# Vercel), so the browser treats them as different sites. These URLs (tools
+# and link_labels), the origins in agent-manifest.json (allowed_peers), the
+# peer links in js/hub-data.js and the CALLERS lists in each peer's bridge
+# window are kept in sync from the single checklist in PEER-CONFIG.md.
 #
 # Only the browser runtime's HOCON subset works here: comments, quoted or bare keys,
 # triple-quoted strings, objects and arrays. No include directives and no substitutions.
@@ -44,11 +44,11 @@
 
     # Partner sites only. The name the consent card shows for each partner network,
     # keyed by the exact URL in the calling agent's "tools". See references/linking.md.
-    # LOCALHOST — replace from PEER-CONFIG.md before hosting.
+    # Production URLs — see PEER-CONFIG.md.
     "link_labels": {
-        "http://localhost:8081/sayur_segar": "Sayur Segar",
-        "http://[::1]:8082/roti_pagi": "Roti Pagi",
-        "http://localhost:8083/antar_cepat": "Antar Cepat"
+        "https://pasarku-sayur-segar.netlify.app/sayur_segar": "Sayur Segar",
+        "https://pasarku-roti-pagi.pages.dev/roti_pagi": "Roti Pagi",
+        "https://pasarku-antar-cepat.vercel.app/antar_cepat": "Antar Cepat"
     },
 
     "commondefs": {
@@ -127,11 +127,11 @@ How to work:
 {cruse_rules}
 """,
             # Partner sites only: each partner's exact network URL, as in link_labels.
-            # LOCALHOST — replace from PEER-CONFIG.md before hosting.
+            # Production URLs — see PEER-CONFIG.md.
             "tools": [
-                "http://localhost:8081/sayur_segar",
-                "http://[::1]:8082/roti_pagi",
-                "http://localhost:8083/antar_cepat",
+                "https://pasarku-sayur-segar.netlify.app/sayur_segar",
+                "https://pasarku-roti-pagi.pages.dev/roti_pagi",
+                "https://pasarku-antar-cepat.vercel.app/antar_cepat",
                 # Second agent in this network (spec MVP 0.3 §6 check #1: a
                 # two-agent HOCON network). The front agent delegates the
                 # arithmetic re-check of an order summary to it before

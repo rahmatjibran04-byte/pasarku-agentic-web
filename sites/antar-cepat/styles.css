@@ -339,3 +339,104 @@ body > dialog button { margin-right: 8px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .catalog-row:hover, .zone-row:hover, .hero-nav a:hover { transform: none; }
 }
+
+/* ---------- Pilihan warna tampilan (dari artifact ukup) ---------- */
+body[data-theme="hijau"] {
+  --bg: #e8f6ec; --ink: #12291a; --muted: #36543f;
+  --deep: #14532d; --primary: #166534; --primary-hover: #14532d;
+  --tint: #dcfce7; --border: #86c79a;
+}
+body[data-theme="hijau"] #agent-app { --ns-fg: #12291a; --ns-primary: #166534; --ns-border: #86c79a; --ns-msgbg: #dcfce7; --ns-muted: #36543f; }
+body[data-theme="merah"] {
+  --bg: #fdf0ec; --ink: #33150f; --muted: #6b3a30;
+  --deep: #7f1d1d; --primary: #b91c1c; --primary-hover: #991b1b;
+  --accent: #9a3412; --accent-hover: #7c2d12; --submit: #991b1b; --submit-hover: #7f1d1d;
+  --tint: #fee2e2; --border: #f0a8a0;
+}
+body[data-theme="merah"] #agent-app { --ns-fg: #33150f; --ns-primary: #b91c1c; --ns-border: #f0a8a0; --ns-msgbg: #fee2e2; --ns-muted: #6b3a30; }
+.theme-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-weight: 650; }
+.theme-switch button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-weight: 650;
+  border: 1.5px solid rgb(255 255 255 / .55); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.theme-switch button:hover { background: rgb(255 255 255 / .28); }
+.theme-switch button[aria-pressed="true"] { background: #fff; color: var(--deep); border-color: #fff; }
+.swatch { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .8); flex: none; }
+.swatch-biru { background: #1d4ed8; } .swatch-hijau { background: #16a34a; } .swatch-merah { background: #dc2626; }
+
+/* ---------- Peta skematis zona ---------- */
+.zone-map {
+  position: relative; height: 360px; margin-top: 18px; overflow: hidden;
+  background: var(--tint); border: 1.5px solid var(--border); border-radius: var(--radius-card);
+}
+.zone-map-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-river { stroke: #38bdf8; stroke-width: 16; stroke-linecap: round; opacity: .55; }
+.map-free-area { fill: #22c55e; opacity: .22; stroke: #16a34a; stroke-width: 2; stroke-dasharray: 7 6; }
+.map-road { stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .85; }
+.map-origin {
+  position: absolute; left: 33%; top: 63%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 6px; margin: 0; z-index: 1;
+  font-size: .78rem; font-weight: 700; color: var(--deep);
+  background: rgb(255 255 255 / .85); border-radius: 999px; padding: 3px 10px; pointer-events: none;
+}
+.map-origin span { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.map-pin {
+  position: absolute; z-index: 2; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-height: 44px; min-width: 44px; max-width: 150px; padding: 7px 11px;
+  background: #fff; color: var(--ink); font: inherit; cursor: pointer;
+  border: 2px solid var(--primary); border-radius: 14px; box-shadow: var(--shadow);
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+.map-pin strong { font-size: .86rem; line-height: 1.15; text-align: center; }
+.map-pin small { font-size: .76rem; color: var(--muted); font-weight: 650; white-space: nowrap; }
+.map-pin::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--primary); border-bottom: 0;
+}
+.map-pin:hover { transform: translate(-50%, calc(-50% - 2px)); }
+.map-pin.is-selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+.map-pin.is-selected small { color: #fff; }
+.pin-pusat { left: 53%; top: 57%; }
+.pin-marpoyan { left: 60%; top: 84%; }
+.pin-tampan { left: 24%; top: 76%; }
+.pin-panam { left: 15%; top: 42%; }
+.pin-rumbai { left: 30%; top: 16%; }
+.pin-kulim { left: 84%; top: 30%; }
+.map-legend { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; }
+.legend-free { width: 18px; height: 18px; flex: none; margin-top: 2px; border-radius: 5px; background: rgb(34 197 94 / .3); border: 1.5px dashed #16a34a; }
+.zone-choose { flex: 1 1 100%; }
+
+/* ---------- Rincian ongkir live ---------- */
+.fee-breakdown {
+  margin-top: 20px; max-width: 520px; padding: 16px 18px;
+  background: var(--tint); border: 1.5px solid var(--primary); border-radius: var(--radius-card);
+}
+.fee-breakdown h3 { margin: 0 0 10px; color: var(--deep); font-size: 1.08rem; }
+.fee-breakdown dl { margin: 0; }
+.fee-breakdown dl > div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 6px 0; border-bottom: 1px dashed var(--border);
+}
+.fee-breakdown dt { color: var(--muted); font-weight: 600; }
+.fee-breakdown dd { margin: 0; font-weight: 750; white-space: nowrap; }
+.fee-breakdown .breakdown-total { border-bottom: 0; font-size: 1.12rem; }
+.fee-breakdown .breakdown-total dt { color: var(--deep); }
+.fee-breakdown .breakdown-total dd { color: var(--deep); }
+#breakdown-note { margin: 10px 0 0; color: var(--deep); font-weight: 600; font-size: .94rem; }
+
+@media (max-width: 480px) {
+  .zone-map { height: 330px; }
+  .map-pin { max-width: 112px; padding: 6px 8px; }
+  .map-pin strong { font-size: .78rem; }
+  .map-pin small { font-size: .7rem; }
+  .pin-panam { left: 19%; } .pin-kulim { left: 80%; } .pin-tampan { left: 26%; }
+  .map-origin { left: 42%; font-size: .7rem; }
+  .fee-breakdown { max-width: none; }
+}
+/* Pin peta menang atas aturan tombol umum di section. */
+main > section:not(.assistant) .zone-map .map-pin { background: #fff; color: var(--ink); border-color: var(--primary); }
+main > section:not(.assistant) .zone-map .map-pin:hover { background: var(--tint); color: var(--ink); }
+main > section:not(.assistant) .zone-map .map-pin.is-selected { background: var(--primary); color: #fff; }

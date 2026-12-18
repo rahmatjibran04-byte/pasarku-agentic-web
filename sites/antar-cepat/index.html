@@ -2,86 +2,377 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antar Cepat — Kurir Pekanbaru</title>
-<meta name="description" content="Kurir Pekanbaru — ambil barang di warung atau toko, antar ke 6 zona kota. Ekspres kurang dari 1 jam.">
-<meta name="theme-color" content="#1e3a8a">
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antar Cepat, Kurir Pekanbaru</title>
+<meta name="claude:search" content="Halaman layanan kurir antar barang di Pekanbaru, bagian dari PasarKu. Pilih zona tujuan di peta skematis, hitung ongkir langsung, lalu pesan antar atau tanya asisten tarif. Tampilannya biru tua dan kuning seperti aplikasi ojek dan kurir online.">
+<meta name="theme-color" content="#10224a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hero:#10224a;--bg:#f3f6fc;--card:#fff;--ink:#10224a;--muted:#55607e;--line:#d9e0ef;--sky:#e1eaff;--yellow:#ffc933;--coral:#e8483c;--ok:#0b7a52;--okbg:#e3f5ec;--err:#c62828;--bd:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--bf:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero:#0a1430;--bg:#0b1226;--card:#141d3a;--ink:#eaf0ff;--muted:#9fadd0;--line:#27345e;--sky:#1d2b57;--ok:#3fdc98;--okbg:#10332f;--err:#ff8a80;--coral:#ff6b5e;color-scheme:dark}}
+:root[data-theme="dark"]{--hero:#0a1430;--bg:#0b1226;--card:#141d3a;--ink:#eaf0ff;--muted:#9fadd0;--line:#27345e;--sky:#1d2b57;--ok:#3fdc98;--okbg:#10332f;--err:#ff8a80;--coral:#ff6b5e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--bf)}
+h1,h2,h3{font-family:var(--bd);margin:0;line-height:1.08;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:3px solid #4d7cff;outline-offset:2px}
+.hero :focus-visible{outline-color:var(--yellow)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:#10224a;padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--hero);color:#fff;padding-bottom:64px;border-radius:0 0 40px 40px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--bd);color:#fff;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.part{font-size:.85rem;color:#b9c6ea;border-left:1px solid #3a4c80;padding-left:14px}
+.links{margin-left:auto;display:flex;gap:6px}
+.links a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 14px;border-radius:99px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:26px}
+h1{font-weight:800;font-size:clamp(2.3rem,5.6vw,4.1rem)}
+.lead{margin-top:18px;font-size:1.12rem;color:#cbd6f2;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;border:0;font:700 1rem var(--bf);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.y{background:var(--yellow);color:#10224a}
+.g{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.facts{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{padding:8px 15px;border-radius:99px;background:rgba(255,255,255,.09);font-weight:600;font-size:.93rem}
+.mapcard{background:var(--card);color:var(--ink);border-radius:30px;padding:18px 18px 20px;box-shadow:0 36px 70px -24px rgba(0,0,0,.6)}
+.mapcard h2{font-size:1.15rem;margin:2px 4px 6px}
+.mapcard .sub{font-size:.88rem;color:var(--muted);margin:0 4px}
+svg.map{display:block;width:100%;height:auto;max-width:440px;margin:6px auto 0}
+.ring{fill:none;stroke:var(--line);stroke-width:1.5}.ring.d{stroke:var(--ok);stroke-dasharray:5 5;stroke-width:2}
+.free{fill:var(--okbg)}.rl{font:600 10px var(--bf);fill:var(--muted)}.hl{font:700 11px var(--bf);fill:var(--ink);text-anchor:middle}
+.node{cursor:pointer}.node circle{fill:var(--card);stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
+.node text{font:600 11.5px var(--bf);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.node.on circle{fill:var(--yellow)}.node.on text{font-weight:800}
+.node:hover circle{fill:var(--sky)}.node.on:hover circle{fill:var(--yellow)}
+#route{stroke:var(--coral);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+#dot{fill:var(--coral);stroke:#fff;stroke-width:2.5;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.mi{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 4px 0;padding-top:14px;border-top:1.5px dashed var(--line)}
+.mi b{font:800 1.2rem var(--bd);display:block}.mi span{font-size:.86rem;color:var(--muted)}
+.mi strong{font:800 1.5rem var(--bd);margin-left:auto}
+.mi .btn{min-height:44px;padding:0 18px;font-size:.93rem;background:var(--ink);color:var(--card)}
+section{padding:76px 0 0}
+.h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800}
+.intro{color:var(--muted);margin-top:10px;max-width:40em}
+.ord{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:30px;align-items:start}
+.form,.tk,.chat{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
+.f{margin-bottom:16px}
+.f label,.lb{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem var(--bf);padding:12px 14px}
+.f textarea{resize:vertical;min-height:76px}
+.f input[aria-invalid=true],.f textarea[aria-invalid=true]{border-color:var(--err)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.er{display:block;color:var(--err);font-size:.85rem;min-height:1.2em;margin-top:4px;font-weight:600}
+.ck{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg)}
+.ck input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.ck b{display:block}.ck span{font-size:.88rem;color:var(--muted)}
+.form .btn{width:100%;margin-top:18px;min-height:54px;font-size:1.05rem}
+.done{margin-top:16px;padding:16px;border-radius:14px;background:var(--okbg);color:var(--ok);font-weight:600}
+.done p+p{margin-top:4px;font-weight:500;color:var(--ink);font-size:.92rem}
+.tk{position:relative;padding:0}
+.tk .in{padding:26px 26px 4px}
+.tk h3{font-size:1.25rem}.tk .zt{color:var(--muted);font-size:.92rem;margin-top:4px}
+.ln{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ln.ok{color:var(--ok);font-weight:700}
+.perf{position:relative;border-top:2px dashed var(--line);margin-top:18px}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-12px}.perf::after{right:-12px}
+.tot{padding:18px 26px 26px}
+.tot .big{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.tot .big strong{font:800 2.2rem var(--bd)}
+.hint{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sky);font-size:.92rem;font-weight:500}
+.hint.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:2px solid var(--ink);border-radius:22px;overflow:hidden;margin-top:28px}
+.rates div{padding:20px 22px;border-left:2px solid var(--ink)}
+.rates div:first-child{border-left:0;background:var(--yellow);color:#10224a}
+.rates strong{display:block;font:800 1.7rem var(--bd)}
+.rates span{font-size:.9rem;color:inherit;opacity:.82}
+.tw{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}tr.on td{background:var(--sky)}
+td:first-child{font-weight:700}
+.lk{background:none;border:0;color:var(--ink);font:700 .92rem var(--bf);text-decoration:underline;cursor:pointer;padding:6px 0}
+.steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.steps li{counter-increment:s;position:relative;padding:0 28px 0 0}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--card);font:800 1.1rem var(--bd);position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:44px;right:0;top:21px;border-top:2px dashed var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.15rem;margin:16px 0 6px}.steps p{color:var(--muted);font-size:.95rem}
+.chat{margin-top:28px;max-width:760px}
+.log{height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px 4px 10px}
+.b{max-width:84%;padding:11px 15px;border-radius:18px;line-height:1.45}
+.b.bot{background:var(--sky);border-bottom-left-radius:5px}
+.b.me{background:var(--ink);color:var(--card);align-self:flex-end;border-bottom-right-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 .88rem var(--bf);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.cf{display:flex;gap:10px}
+.cf input{flex:1;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem var(--bf);padding:0 14px}
+.cf .btn{background:var(--ink);color:var(--card);padding:0 22px}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.part{display:flex;align-items:center;gap:7px}.part b{color:#fff;font-family:var(--bd)}.pm{width:24px;height:24px;flex:none}
+.pal{display:flex;gap:9px;align-items:center}.pal button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0}.pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--yellow)}
+.wa{background:#0f7a3d;color:#fff}.waask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--line)}.waask .btn{min-height:46px}
+.ft{display:flex;align-items:center;gap:8px}
+footer{margin-top:84px;background:var(--hero);color:#b9c6ea;padding:34px 0 40px;font-size:.9rem}
+footer b{color:#fff;font-family:var(--bd);font-size:1.1rem}
+@media(max-width:860px){.hg,.ord{grid-template-columns:1fr}.hero{border-radius:0 0 28px 28px}.steps{grid-template-columns:1fr;gap:26px}.steps li::after{display:none}.part{display:none}.links{margin-left:0;width:100%;overflow-x:auto}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.form,.chat{padding:20px}.tk .in{padding:22px 20px 4px}.tot{padding:16px 20px 22px}.cta .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#dot,.btn,.node circle{transition:none}}
+
+/* Panel asisten PasarKu (agent runtime): tambahan wajib agar tools/BYOK tetap jalan. */
+.agentbox{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.agentbox .note{margin-bottom:10px}
+#assistant-status{display:inline-block;background:var(--sky);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:.92rem;font-weight:600;margin-bottom:12px}
+#assistant-status:empty{display:none}
+#agent-app{--ns-font:var(--bf);--ns-bg:var(--card);--ns-fg:var(--ink);--ns-primary:#1d4ed8;--ns-accent:#6d28d9;--ns-border:var(--line);--ns-panelbg:var(--card);--ns-msgbg:var(--sky);--ns-muted:var(--muted)}
+.assistant-panels{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;margin-top:16px}
+#agent-app.ns-composed-app [data-ns-slot="chat"]{height:720px}
+#agent-app .ns-chat{background:var(--ns-bg)}
+#agent-app button{min-height:44px;margin:0}
+#agent-app input:not([type="checkbox"]):not([type="radio"]),#agent-app select{min-height:44px}
+#agent-app input[type="checkbox"],#agent-app input[type="radio"]{width:auto}
+#agent-app .ns-header{flex-wrap:wrap}
+#agent-app .ns-settings-body label{margin:4px 0;font-weight:400}
+#agent-app .ns-w-label{font-family:inherit}
+#agent-app .ns-widget label{margin:0}
+#agent-app .ns-w-radio label,#agent-app .ns-w-multi label,#agent-app .ns-w-toggle{font-weight:400}
+#agent-app .ns-w-toggle{font-size:13px}
+#agent-app .ns-w-choice{color:var(--ns-fg)}
+#agent-app .ns-devtoggle:not(.on):hover,#agent-app .ns-modal-close:hover{background:transparent}
+#agent-app .ns-w-choice:disabled:hover{background:#fafbfc}
+#agent-app .ns-consent{background:#fffbeb}
+#agent-app .ns-msgs:has(.ns-consent-actions)> .ns-turn-status{display:none}
+#agent-app .ns-msg{overflow-wrap:break-word}
+#agent-app .ns-consent-actions{flex-wrap:wrap}
+#agent-app .ns-consent-actions button{white-space:nowrap}
+body>dialog{border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgb(0 0 0/.25);color:var(--ink);background:var(--card)}
+body>dialog::backdrop{background:rgb(18 20 36/.55)}
+body>dialog h2{margin:0 0 12px;font:700 1.25em var(--bf)}
+body>dialog button{margin-right:8px}
+.assistant-review{max-width:640px;width:85%;max-height:85vh;overflow:auto;padding:24px;font:16px var(--bf)}
+.assistant-review dl{display:grid;grid-template-columns:fit-content(40%) 1fr;gap:4px 16px;margin:12px 0}
+.assistant-review dt{font-weight:600}
+.assistant-review dd{margin:0;overflow-wrap:anywhere}
+.assistant-review details{margin:12px 0}
+.assistant-review pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-review .assistant-decline{background:transparent;color:inherit;border:1.5px solid currentColor}
+@media(max-width:760px){.assistant-panels{grid-template-columns:1fr}#agent-app.ns-composed-app [data-ns-slot="chat"]{height:600px}.assistant-review dl{grid-template-columns:1fr;gap:0}.assistant-review dd{margin-bottom:8px}}
+</style>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Lewati ke isi halaman</a>
+<a class="skip" href="#main">Lewati ke isi halaman</a>
 <header class="hero">
-<p class="eyebrow"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/></svg>Bagian dari PasarKu</p>
-<svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5" stroke-dasharray="3 3"/></svg>
-<h1>Antar Cepat</h1>
-<p class="lead">Kurir Pekanbaru. Ambil barang di warung atau toko, antar ke alamat tujuan di 6 zona kota.</p>
-<ul class="hero-chips"><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>6 zona kota</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg>Ekspres kurang dari 1 jam</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Antar 08.00–20.00 WIB</li></ul>
-<nav class="hero-nav" aria-label="Bagian halaman"><a href="#zones-heading">Tarif</a><a href="#booking-heading">Pesan antar</a><a href="#assistant-heading">Tanya asisten</a></nav>
-<p id="courier-facts"></p>
+ <div class="wrap">
+  <nav class="top" aria-label="Navigasi utama">
+   <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ffc933"/><path d="M9 17h14m-5-6 6 6-6 6" fill="none" stroke="#10224a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Antar Cepat</a>
+   <span class="part"><svg class="pm" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#ff7a45"/><path d="M6 10h12l-1.3 7.2a1.5 1.5 0 0 1-1.5 1.3H8.8a1.5 1.5 0 0 1-1.5-1.3L6 10zm3-1.5 2-3m4 3-2-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bagian dari <b>PasarKu</b></span>
+   <div class="links"><a href="#tarif">Tarif</a><a href="#pesan">Pesan antar</a><a href="#assistant">Tanya asisten</a></div>
+   <div class="pal" id="pal" role="group" aria-label="Pilih warna tampilan"></div>
+  </nav>
+  <div class="hg">
+   <div>
+    <h1>Dari warung ke pintu rumah, kurang dari satu jam.</h1>
+    <p class="lead">Kurir Pekanbaru mengambil barang di warung atau toko, lalu mengantarnya ke alamat tujuan di 6 zona kota.</p>
+    <div class="cta"><a class="btn y" href="#pesan">Pesan antar</a><a class="btn g" href="#tarif">Lihat tarif</a></div>
+    <ul class="facts"><li>6 zona kota</li><li>Ekspres kurang dari 1 jam</li><li>Antar 08.00 sampai 20.00 WIB</li></ul>
+   </div>
+   <div class="mapcard">
+    <h2>Pilih zona tujuan</h2>
+    <p class="sub">Ketuk titik di peta. Area hijau gratis ongkir untuk belanja Rp150.000 ke atas.</p>
+    <div id="map"></div>
+    <div class="mi" aria-live="polite"><div><b id="mz"></b><span id="mk"></span></div><strong id="mp"></strong><button class="btn" id="go" type="button">Pesan ke zona ini</button></div>
+   </div>
+  </div>
+ </div>
 </header>
 
-<main id="main-content">
-<section aria-labelledby="zones-heading">
-<h2 id="zones-heading"><svg class="h2-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Tarif per zona</h2>
-<p>Rp8.000 untuk 3 km pertama, lalu Rp2.000 per km berikutnya. Gratis ongkir bila total belanja minimal Rp150.000 dan jarak maksimal 5 km. Ekspres (kurang dari 1 jam) tambah Rp5.000.</p>
-<div id="zones-list"></div>
-</section>
+<main id="main" class="wrap">
+ <section id="pesan" aria-labelledby="h-pesan">
+  <h2 class="h2" id="h-pesan">Pesan antar</h2>
+  <p class="intro">Isi data di bawah. Rincian ongkir di sebelah kanan ikut berubah selama Anda mengetik.</p>
+  <div class="ord">
+   <form class="form" id="form" novalidate>
+    <div class="f"><label for="nm">Nama pemesan</label><input id="nm" autocomplete="name" placeholder="Contoh: Rina Marlina"><span class="er" id="e-nm"></span></div>
+    <div class="f"><label for="ad">Alamat tujuan</label><textarea id="ad" autocomplete="street-address" placeholder="Nama jalan, nomor rumah, patokan"></textarea><span class="er" id="e-ad"></span></div>
+    <div class="row">
+     <div class="f"><label for="zn">Zona tujuan</label><select id="zn"></select></div>
+     <div class="f"><label for="tm">Jam antar (08:00 sampai 20:00 WIB)</label><input id="tm" type="time" min="08:00" max="20:00" value="12:00"><span class="er" id="e-tm"></span></div>
+    </div>
+    <div class="f"><label for="bel">Total belanja yang diantar (Rp)</label><input id="bel" inputmode="numeric" placeholder="Contoh: 150.000" autocomplete="off"><span class="er" id="e-bel"></span></div>
+    <label class="ck"><input type="checkbox" id="ex"><div><b>Antar ekspres</b><span>Sampai kurang dari 1 jam, tambah Rp5.000</span></div></label>
+    <button class="btn y" type="submit">Pesan antar</button>
+    <div id="done" aria-live="polite"></div>
+   </form>
+   <aside class="tk" aria-label="Rincian ongkir"><div class="in" id="tin"></div><div class="perf"></div><div class="tot" id="ttot"></div></aside>
+  </div>
+ </section>
 
-<section id="quote-panel" aria-labelledby="quote-heading" hidden>
-<h2 id="quote-heading"><svg class="h2-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6"/></svg>Tarif antar</h2>
-<p id="quote-text"></p>
-</section>
+ <section id="tarif" aria-labelledby="h-tarif">
+  <h2 class="h2" id="h-tarif">Tarif per zona</h2>
+  <p class="intro">Tarif dihitung dari jarak. Tidak ada biaya tersembunyi, semua tampil sebelum Anda memesan.</p>
+  <div class="rates">
+   <div><strong>Rp8.000</strong><span>untuk 3 km pertama</span></div>
+   <div><strong>+Rp2.000</strong><span>untuk setiap km berikutnya</span></div>
+   <div><strong>Gratis ongkir</strong><span>belanja minimal Rp150.000 dan jarak maksimal 5 km</span></div>
+   <div><strong>+Rp5.000</strong><span>antar ekspres, kurang dari 1 jam</span></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Zona</th><th>Jarak</th><th>Ongkir reguler</th><th>Ongkir ekspres</th><th>Gratis ongkir</th><th><span class="sr" style="position:absolute;left:-999px">Aksi</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+ </section>
 
-<section aria-labelledby="booking-heading">
-<h2 id="booking-heading"><svg class="h2-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Pesan antar</h2>
-<form id="booking-form">
-<label>Nama pemesan
-<input id="booking-name" name="customerName" type="text" maxlength="80" required autocomplete="name" placeholder="Nama Anda">
-</label>
-<label>Alamat tujuan
-<input id="booking-address" name="address" type="text" maxlength="200" required autocomplete="street-address" placeholder="Jalan, nomor rumah, kelurahan">
-</label>
-<label>Zona tujuan
-<select id="booking-zone" name="zone" required></select>
-</label>
-<label>Jam antar (08:00–20:00 WIB)
-<input id="booking-time" name="deliveryTime" type="time" min="08:00" max="20:00" required>
-</label>
-<label>Total belanja yang diantar (Rp)
-<input id="booking-goods" name="goodsTotal" type="number" min="0" max="10000000" required inputmode="numeric" placeholder="Contoh: 150000">
-</label>
-<label class="check-label"><input id="booking-express" name="express" type="checkbox"> Antar ekspres (kurang dari 1 jam, tambah Rp5.000)</label>
-<button type="button" id="quote-button">Cek ongkir</button>
-<button type="submit">Pesan antar</button>
-</form>
-<p id="page-message" role="status"></p>
-</section>
+ <section aria-labelledby="h-cara">
+  <h2 class="h2" id="h-cara">Cara kerjanya</h2>
+  <ol class="steps">
+   <li><h3>Pesan dan pilih zona</h3><p>Isi alamat dan jam antar. Ongkir langsung terlihat.</p></li>
+   <li><h3>Kurir ambil barang</h3><p>Kurir datang ke warung atau toko untuk mengambil belanja Anda.</p></li>
+   <li><h3>Sampai di tujuan</h3><p>Barang diantar ke alamat pada jam yang Anda pilih, atau kurang dari 1 jam untuk ekspres.</p></li>
+  </ol>
+ </section>
 
-<section id="latest-booking" aria-labelledby="latest-booking-heading" hidden>
-<h2 id="latest-booking-heading"><svg class="h2-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6"/></svg>Pesanan antar terakhir</h2>
-<p id="latest-booking-text"></p>
-</section>
-
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-<h2 id="assistant-heading"><svg class="h2-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Tanya Antar Cepat</h2>
-<p>Tanya tarif antar ke zona Anda, atau pesan antar untuk belanja Anda.</p>
-<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-<div id="agent-app">
-<div data-ns-slot="header"></div>
-<div class="assistant-panels">
-<div data-ns-slot="chat"></div>
-<div data-ns-slot="agents"></div>
-</div>
-<div data-ns-slot="settings"></div>
-</div>
-</section>
+ <section id="assistant" aria-labelledby="h-as">
+  <h2 class="h2" id="h-as">Tanya Antar Cepat</h2>
+  <p class="intro">Tanya tarif antar ke zona Anda. Contoh: “ongkir ke Tampan belanja 200rb”.</p>
+  <div class="chat">
+   <div class="log" id="log" role="log" aria-live="polite"></div>
+   <div class="chips" id="chips"></div>
+   <form class="cf" id="cf"><input id="q" aria-label="Pertanyaan Anda" placeholder="Tulis pertanyaan Anda" autocomplete="off"><button class="btn" type="submit">Kirim</button></form>
+   <p class="note">Asisten ini menjawab dari data tarif di halaman ini.</p>
+   <div class="agentbox">
+    <p class="note">Asisten PasarKu (agent) juga tersedia di sini. Tanpa kunci, asisten tarif di atas tetap bisa dipakai; untuk chat agent, tambahkan kunci provider Anda sendiri di pengaturan model. Pesan dan data halaman ini dikirim ke provider yang Anda pilih. Tindakan yang tidak bisa dibatalkan selalu minta konfirmasi dulu.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+     <div data-ns-slot="header"></div>
+     <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+     </div>
+     <div data-ns-slot="settings"></div>
+    </div>
+   </div>
+   <div class="waask"><span>Mau bicara langsung dengan admin?</span><a class="btn wa" id="wa2" href="#" target="_blank" rel="noopener">Chat lewat WhatsApp</a></div>
+  </div>
+ </section>
 </main>
 
-<footer>
-<p>Data tarif di halaman ini adalah data fiktif untuk demo PasarKu (tarif kurir Pekanbaru yang realistis, bukan data kurir sungguhan). Lihat <a href="../README.md">README</a> repo.</p>
-</footer>
+<footer><div class="wrap"><div class="ft"><svg class="pm" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#ff7a45"/><path d="M6 10h12l-1.3 7.2a1.5 1.5 0 0 1-1.5 1.3H8.8a1.5 1.5 0 0 1-1.5-1.3L6 10zm3-1.5 2-3m4 3-2-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Antar Cepat</b> bagian dari PasarKu</span></div><p style="margin-top:8px">Data tarif dan zona di halaman ini fiktif untuk demo PasarKu. Peta bersifat skematis, bukan peta sebenarnya, dan nomor WhatsApp di halaman ini masih contoh.</p></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const Z=[{n:'Pusat Kota',km:2,a:40},{n:'Bukit Raya',km:4.5,a:-25},{n:'Marpoyan Damai',km:4,a:100},{n:'Tampan',km:6,a:155},{n:'Payung Sekaki',km:7,a:215},{n:'Rumbai',km:9,a:285}];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+let cur=3;
+const bel=()=>parseInt(($('#bel').value||'').replace(/\D/g,''),10)||0;
+function calc(i,b,x){const km=Z[i].km,ek=Math.max(0,Math.ceil(km-3)),extra=ek*2000,free=b>=150000&&km<=5,e=x?5000:0;return{km,ek,base:8000,extra,free,e,ongkir:(free?0:8000+extra)+e}}
+const pos=z=>{const r=z.a*Math.PI/180;return[220+21*z.km*Math.cos(r),220+21*z.km*Math.sin(r)]};
+
+function buildMap(){
+ let n='';Z.forEach((z,i)=>{const[x,y]=pos(z);n+=`<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="Zona ${z.n}, sekitar ${z.km} km" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="15"/><circle r="4" style="fill:var(--ink);stroke:none"/><text y="33">${z.n}</text></g>`});
+ $('#map').innerHTML=`<svg class="map" viewBox="0 0 440 440" role="group" aria-label="Peta skematis zona antar"><circle class="free" cx="220" cy="220" r="105"/><circle class="ring" cx="220" cy="220" r="63"/><circle class="ring d" cx="220" cy="220" r="105"/><circle class="ring" cx="220" cy="220" r="189"/><text class="rl" x="286" y="214">3 km</text><text class="rl" x="328" y="214">5 km</text><text class="rl" x="412" y="214">9 km</text><line id="route" x1="220" y1="220" x2="220" y2="220"/><circle cx="220" cy="220" r="18" fill="#ffc933" stroke="var(--ink)" stroke-width="2.5"/><path d="M212 220h14m-5-5 5 5-5 5" fill="none" stroke="#10224a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text class="hl" x="220" y="192">Titik ambil</text>${n}<circle id="dot" r="7" cx="0" cy="0" style="transform:translate(220px,220px)"/></svg>`;
+ document.querySelectorAll('.node').forEach(g=>{g.onclick=()=>setZone(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setZone(+g.dataset.i)}}});
+}
+function setZone(i){
+ cur=i;const z=Z[i],[x,y]=pos(z),c=calc(i,0,false);
+ $('#zn').value=i;
+ document.querySelectorAll('.node').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ const r=$('#route');r.setAttribute('x2',x);r.setAttribute('y2',y);
+ $('#dot').style.transform=`translate(${x}px,${y}px)`;
+ $('#mz').textContent=z.n;$('#mk').textContent='Sekitar '+z.km+' km dari titik ambil';$('#mp').textContent=rp(c.ongkir);
+ document.querySelectorAll('#tb tr').forEach((t,k)=>t.classList.toggle('on',k===i));
+ ticket();
+}
+function ticket(){
+ const z=Z[cur],b=bel(),x=$('#ex').checked,c=calc(cur,b,x),t=$('#tm').value;
+ const L=(a,v,k)=>`<div class="ln ${k||''}"><span>${a}</span><span>${v}</span></div>`;
+ let h=`<h3>Rincian ongkir</h3><p class="zt">Zona ${z.n}, sekitar ${z.km} km</p><div style="margin-top:14px">`+L('Tarif dasar, 3 km pertama',rp(8000));
+ if(c.ek)h+=L(`Tambahan ${c.ek} km × Rp2.000`,rp(c.extra));
+ if(c.free)h+=L('Gratis ongkir','−'+rp(c.base+c.extra),'ok');
+ if(x)h+=L('Antar ekspres',rp(5000));
+ h+=L('Waktu sampai',x?'Kurang dari 1 jam':(t?'Jam '+t.replace(':','.')+' WIB':'Pilih jam antar'));
+ $('#tin').innerHTML=h+'</div>';
+ let hint=c.free?['Belanja Anda memenuhi syarat gratis ongkir.','ok']:z.km>5?['Gratis ongkir berlaku untuk zona sampai 5 km.','']:['Tambah belanja '+rp(150000-b)+' lagi untuk gratis ongkir.',''];
+ $('#ttot').innerHTML=`<div class="big"><span>Total ongkir</span><strong>${rp(c.ongkir)}</strong></div>`+(b?`<div class="ln" style="border:0;margin-top:6px"><span>Belanja</span><span>${rp(b)}</span></div><div class="ln" style="border:0;font-weight:700"><span>Total bayar</span><span>${rp(b+c.ongkir)}</span></div>`:'')+`<div class="hint ${hint[1]}">${hint[0]}</div>`;
+}
+function buildTable(){
+ $('#tb').innerHTML=Z.map((z,i)=>{const c=calc(i,0,false);return`<tr><td>${z.n}</td><td>${z.km} km</td><td>${rp(c.ongkir)}</td><td>${rp(c.ongkir+5000)}</td><td>${z.km<=5?'Ya, belanja Rp150.000 ke atas':'Tidak'}</td><td><button class="lk" type="button" data-i="${i}" aria-label="Pesan ke zona ${z.n}">Pesan</button></td></tr>`}).join('');
+ document.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{setZone(+b.dataset.i);jump()});
+}
+const jump=()=>{$('#pesan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>$('#nm').focus({preventScroll:true}),500)};
+
+function err(id,msg,field){$('#e-'+id).textContent=msg;const f=$('#'+(field||id));if(f)f.setAttribute('aria-invalid',msg?'true':'false');return !msg}
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();$('#done').innerHTML='';
+ const nm=$('#nm').value.trim(),ad=$('#ad').value.trim(),tm=$('#tm').value,b=bel();
+ let ok=true;
+ ok=err('nm',nm?'':'Tulis nama pemesan agar kurir tahu siapa penerimanya.')&&ok;
+ ok=err('ad',ad.length>=8?'':'Tulis alamat lengkap, minimal nama jalan dan patokan.')&&ok;
+ ok=err('tm',!tm?'Pilih jam antar.':(tm<'08:00'||tm>'20:00')?'Kurir mengantar pukul 08.00 sampai 20.00 WIB. Pilih jam dalam rentang itu.':'')&&ok;
+ ok=err('bel',b>0?'':'Isi total belanja yang diantar, contoh 150.000.')&&ok;
+ if(!ok){const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}
+ const c=calc(cur,b,$('#ex').checked),d=document.createElement('div');d.className='done';
+ let kode='AC-'+(1000+Math.floor(Math.random()*9000));
+ const page=globalThis.__antarCepatPage;
+ if(page){const r=page.submitBooking({customerName:nm,address:ad,zone:Z[cur].n,deliveryTime:tm,goodsTotal:b,express:$('#ex').checked});if(r&&r.ok)kode=r.booking.code;}
+ const p1=document.createElement('p');p1.textContent='Pesanan diterima, '+nm+'.';
+ const p2=document.createElement('p');p2.textContent='Kode '+kode+'. Ongkir '+rp(c.ongkir)+' ke zona '+Z[cur].n+'. Tekan tombol di bawah untuk mengirim pesanan ke kurir lewat WhatsApp.';
+ const msg=`Halo Antar Cepat, saya ${nm}.\nPesan antar ke zona ${Z[cur].n} jam ${tm.replace(':','.')} WIB${$('#ex').checked?' (ekspres)':''}.\nAlamat: ${ad}\nBelanja ${rp(b)}, ongkir ${rp(c.ongkir)}.`;
+ const a=document.createElement('a');a.className='btn wa';a.textContent='Kirim pesanan lewat WhatsApp';a.href=waLink(msg);a.target='_blank';a.rel='noopener';
+ d.append(p1,p2,a);$('#done').append(d);
+});
+['nm','ad','tm','bel'].forEach(k=>$('#'+k).addEventListener('input',()=>err(k,'')));
+$('#bel').addEventListener('input',e=>{const v=bel();e.target.value=v?v.toLocaleString('id-ID'):'';ticket()});
+$('#tm').addEventListener('input',ticket);$('#ex').addEventListener('change',ticket);
+$('#zn').innerHTML=Z.map((z,i)=>`<option value="${i}">${z.n} (${z.km} km)</option>`).join('');
+$('#zn').addEventListener('change',e=>setZone(+e.target.value));
+$('#go').onclick=jump;
+
+/* Asisten tarif (lokal, tanpa layanan luar) */
+const log=$('#log');
+function say(t,me){const d=document.createElement('div');d.className='b '+(me?'me':'bot');d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight}
+function reply(q){
+ const t=q.toLowerCase(),zi=Z.findIndex(z=>t.includes(z.n.toLowerCase().split(' ')[0]));
+ const m=t.replace(/\./g,'').match(/(\d{4,})|(\d+)\s*(rb|ribu|k)\b/),b=m?(m[1]?+m[1]:+m[2]*1000):0,x=/ekspres|express|kilat/.test(t);
+ if(zi>-1){const c=calc(zi,b,x),z=Z[zi];return`Ke ${z.n} (sekitar ${z.km} km), ongkir ${rp(c.ongkir)}${x?' sudah termasuk ekspres Rp5.000':''}. `+(c.free?'Belanja Anda memenuhi syarat gratis ongkir.':z.km<=5?'Belanja minimal Rp150.000 untuk gratis ongkir.':'Zona ini lebih dari 5 km, jadi belum bisa gratis ongkir.')}
+ if(/gratis|free/.test(t))return'Ongkir gratis bila total belanja minimal Rp150.000 dan jarak maksimal 5 km. Ekspres tetap kena tambahan Rp5.000.';
+ if(x)return'Antar ekspres sampai kurang dari 1 jam, tambahannya Rp5.000 dari ongkir biasa.';
+ if(/jam|buka|operasional|kapan/.test(t))return'Kurir mengantar setiap hari pukul 08.00 sampai 20.00 WIB.';
+ if(/zona|wilayah|daerah|area/.test(t))return'Ada 6 zona: '+Z.map(z=>z.n).join(', ')+'.';
+ if(/tarif|ongkir|harga|biaya|berapa/.test(t))return'Rp8.000 untuk 3 km pertama, lalu Rp2.000 per km berikutnya. Sebut nama zonanya, misalnya “ongkir ke Rumbai”.';
+ return'Saya bisa bantu soal tarif, zona, gratis ongkir, ekspres, dan jam antar. Coba sebut nama zonanya, misalnya “ongkir ke Tampan”.';
+}
+function ask(q){if(!q.trim())return;say(q,true);setTimeout(()=>say(reply(q)),250)}
+$('#cf').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value);$('#q').value=''});
+['Ongkir ke Tampan','Syarat gratis ongkir','Berapa tambahan ekspres?','Jam antar'].forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>ask(s);$('#chips').append(b)});
+say('Halo, saya asisten Antar Cepat. Mau tanya tarif ke zona mana?');
+
+/* Ganti nomor WhatsApp admin di sini (format 62, tanpa tanda + dan spasi) */
+const WA='6281234567890';
+const waLink=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+$('#wa2').href=waLink('Halo Antar Cepat, saya mau tanya soal tarif antar.');
+
+/* Pilihan warna */
+const P={biru:{n:'Biru kurir',h:'#10224a',hd:'#0a1430',y:'#ffc933',i:'#10224a',s:'#e1eaff'},hijau:{n:'Hijau Siak',h:'#0b3d2e',hd:'#06251b',y:'#ffd23f',i:'#0b3d2e',s:'#dff2e8'},merah:{n:'Merah Melayu',h:'#7a1f12',hd:'#3d0f08',y:'#ffc933',i:'#6b1a0f',s:'#ffe6df'}};
+let pk='biru';try{pk=localStorage.getItem('ac-pal')||'biru'}catch(e){}
+if(!P[pk])pk='biru';
+function applyP(){const p=P[pk],dk=matchMedia('(prefers-color-scheme:dark)').matches,s=document.documentElement.style;
+ s.setProperty('--hero',dk?p.hd:p.h);s.setProperty('--yellow',p.y);
+ if(dk){s.removeProperty('--ink');s.removeProperty('--sky')}else{s.setProperty('--ink',p.i);s.setProperty('--sky',p.s)}
+ document.querySelector('meta[name=theme-color]').content=dk?p.hd:p.h;
+ document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pk))}
+Object.keys(P).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=P[k].n;b.setAttribute('aria-label','Warna '+P[k].n);b.style.background=`linear-gradient(135deg,${P[k].h} 55%,${P[k].y} 55%)`;b.onclick=()=>{pk=k;try{localStorage.setItem('ac-pal',k)}catch(e){}applyP()};$('#pal').append(b)});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyP);applyP();
+
+buildMap();buildTable();ticket();
+setTimeout(()=>setZone(3),500);
+</script>
 </body>
 </html>

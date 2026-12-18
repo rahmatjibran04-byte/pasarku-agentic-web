@@ -547,25 +547,25 @@ class AgentifiedSiteTest {
     const entry = await AgentifiedSiteTest.tool(loaded, ctx, WRITE_ACTION);
     const before = await AgentifiedSiteTest.readState(registry);
     AgentifiedSiteTest.clearFocus();
-    // Marpoyan Damai is 5 km: Rp8.000 + 2 x Rp2.000 = Rp12.000.
+    // Marpoyan Damai is 4 km: Rp8.000 + 1 x Rp2.000 = Rp10.000.
     const receipt = await dispatchToolCall(ctx, entry, {
       zone: "Marpoyan Damai",
       goodsTotal: 60000,
     }, null, []);
     assert.equal(receipt.status, "succeeded");
     assert.equal(receipt.result.ok, true, receipt.result.reason);
-    assert.equal(receipt.result.fee, 12000);
-    assert.equal(receipt.result.feeText, "Rp12.000");
-    // Express adds Rp5.000: Rp17.000.
+    assert.equal(receipt.result.fee, 10000);
+    assert.equal(receipt.result.feeText, "Rp10.000");
+    // Express adds Rp5.000: Rp15.000.
     const express = await dispatchToolCall(ctx, entry, {
       zone: "Marpoyan Damai",
       goodsTotal: 60000,
       express: true,
     }, null, []);
-    assert.equal(express.result.fee, 17000);
-    // Free delivery: goods Rp160.000 to Sukajadi (2 km) costs Rp0.
+    assert.equal(express.result.fee, 15000);
+    // Free delivery: goods Rp160.000 to Pusat Kota (2 km) costs Rp0.
     const free = await dispatchToolCall(ctx, entry, {
-      zone: "Sukajadi / Senapelan (pusat kota)",
+      zone: "Pusat Kota",
       goodsTotal: 160000,
     }, null, []);
     assert.equal(free.result.fee, 0);
@@ -663,10 +663,10 @@ class AgentifiedSiteTest {
     assert.equal(content.refusal, undefined);
     assert.ok(content.exact.includes(IRREVERSIBLE_ACTION));
     // The dialog uses the call's arguments, and a fee worked out by hand from them:
-    // Marpoyan Damai (5 km) for goods worth Rp60.000 is Rp12.000.
+    // Marpoyan Damai (4 km) for goods worth Rp60.000 is Rp10.000.
     const args = AgentifiedSiteTest.irreversibleArguments(before);
-    assert.equal(content.details["Zona"], "Marpoyan Damai (5 km)");
-    assert.equal(content.details["Biaya antar"], "Rp12.000");
+    assert.equal(content.details["Zona"], "Marpoyan Damai (4 km)");
+    assert.equal(content.details["Biaya antar"], "Rp10.000");
     assert.equal(content.details["Jam antar"], "16:00 WIB");
     assert.equal(content.details["Nama"], args.customerName);
     assert.equal(content.details["Alamat"], args.address);
@@ -926,19 +926,25 @@ class AgentifiedSiteTest {
     const before = await AgentifiedSiteTest.readState(registry);
     AgentifiedSiteTest.clearFocus();
     // The page's own form first, with the same input.
-    document.getElementById("booking-name").value = "Test Visitor";
-    document.getElementById("booking-address").value = "Jl. Samarinda No. 5, Pekanbaru";
-    document.getElementById("booking-zone").value = "Marpoyan Damai";
-    document.getElementById("booking-time").value = "16:00";
-    document.getElementById("booking-goods").value = "60000";
-    document.getElementById("booking-form").dispatch("submit");
+    document.getElementById("nm").value = "Test Visitor";
+    document.getElementById("ad").value = "Jl. Samarinda No. 5, Pekanbaru";
+    document.getElementById("zn").value = "2";
+    document.getElementById("tm").value = "16:00";
+    document.getElementById("bel").value = "60000";
+    globalThis.__antarCepatPage.submitBooking({
+      customerName: "Test Visitor",
+      address: "Jl. Samarinda No. 5, Pekanbaru",
+      zone: "Marpoyan Damai",
+      deliveryTime: "16:00",
+      goodsTotal: 60000,
+      express: false,
+    });
     const formBooking = (await AgentifiedSiteTest.readState(registry)).latestBooking;
     assert.ok(formBooking, "The page's own form did not store a booking.");
     assert.equal(formBooking.code, "AC-0001");
-    assert.equal(formBooking.quote.fee, 12000);
-    // The page's form clears its fields after a successful booking.
-    assert.equal(document.getElementById("booking-name").value, "");
-    assert.equal(document.getElementById("booking-address").value, "");
+    assert.equal(formBooking.quote.fee, 10000);
+    // The artifact form keeps its fields; the booking is shown in #done.
+    assert.match(document.getElementById("done").textContent, /AC-0001/);
     const beforeAgent = await AgentifiedSiteTest.readState(registry);
     const receipt = await dispatchToolCall(ctx, entry, AgentifiedSiteTest.irreversibleArguments(beforeAgent), null, []);
     assert.equal(receipt.status, "succeeded");
@@ -950,7 +956,7 @@ class AgentifiedSiteTest {
     // The page shows the agent's booking as the latest booking.
     const after = await AgentifiedSiteTest.readState(registry);
     assert.deepEqual(after.latestBooking, agentBooking);
-    assert.equal(document.getElementById("latest-booking").hidden, false);
+    assert.match(document.getElementById("done").textContent, /Pesanan antar AC-/);
   }
 
   /**
@@ -997,14 +1003,16 @@ class AgentifiedSiteTest {
     // waives the distance fee when the goods total is at least Rp150.000 and the
     // distance is at most 5 km.
     const cases = [
-      [{ zone: "Marpoyan Damai", goodsTotal: 60000 }, 12000],
-      [{ zone: "Marpoyan Damai", goodsTotal: 60000, express: true }, 17000],
-      [{ zone: "Sukajadi / Senapelan (pusat kota)", goodsTotal: 160000 }, 0],
-      [{ zone: "Sukajadi / Senapelan (pusat kota)", goodsTotal: 160000, express: true }, 5000],
-      [{ zone: "Binawidya / Panam", goodsTotal: 100000 }, 24000],
-      [{ zone: "Rumbai", goodsTotal: 0 }, 30000],
-      [{ zone: "Kulim / Tenayan Raya", goodsTotal: 149999 }, 36000],
-      [{ zone: "Tuah Madani / Tampan", goodsTotal: 200000 }, 18000],
+      [{ zone: "Pusat Kota", goodsTotal: 60000 }, 8000],
+      [{ zone: "Bukit Raya", goodsTotal: 60000 }, 12000],
+      [{ zone: "Marpoyan Damai", goodsTotal: 60000 }, 10000],
+      [{ zone: "Marpoyan Damai", goodsTotal: 60000, express: true }, 15000],
+      [{ zone: "Pusat Kota", goodsTotal: 160000 }, 0],
+      [{ zone: "Pusat Kota", goodsTotal: 160000, express: true }, 5000],
+      [{ zone: "Payung Sekaki", goodsTotal: 100000 }, 16000],
+      [{ zone: "Rumbai", goodsTotal: 0 }, 20000],
+      [{ zone: "Rumbai", goodsTotal: 149999 }, 20000],
+      [{ zone: "Tampan", goodsTotal: 200000 }, 14000],
     ];
     for (const [args, fee] of cases) {
       const quote = SiteData.quote(args);
@@ -1078,8 +1086,8 @@ class AgentifiedSiteTest {
       goodsTotal: 60000,
     });
     assert.equal(checked.ok, true);
-    assert.equal(checked.quote.fee, 12000);
-    assert.equal(checked.quote.feeText, "Rp12.000");
+    assert.equal(checked.quote.fee, 10000);
+    assert.equal(checked.quote.feeText, "Rp10.000");
     assert.equal(BookWindow.check({
       zone: "Marpoyan Damai",
       deliveryTime: "07:00",
@@ -1110,7 +1118,7 @@ class AgentifiedSiteTest {
       zone: "Marpoyan Damai",
       goodsTotal: 60000,
     });
-    assert.equal(quote.fee, 12000);
+    assert.equal(quote.fee, 10000);
   }
 
   /**

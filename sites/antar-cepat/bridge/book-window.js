@@ -17,11 +17,11 @@ import { SiteData } from "../js/kurir-data.js";
 export class BookWindow {
   /**
    * The site allowed to book through this window: the PasarKu hub, as an exact
-   * origin. Never "*". Local origin for this phase; the production hub origin is
-   * added here when it is live — see PEER-CONFIG.md in the repo.
+   * origin. Never "*". This is the production hub origin — see PEER-CONFIG.md
+   * in the repo.
    */
   static CALLERS = [
-    "http://127.0.0.1:8080",
+    "https://rahmatjibran04-byte.github.io",
   ];
 
   /**

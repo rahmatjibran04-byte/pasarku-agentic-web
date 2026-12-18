@@ -24,3 +24,5 @@ export class App {
 }
 
 App.page = App.start(document);
+// The artifact page script stores its booking through this same page object.
+globalThis.__antarCepatPage = App.page;

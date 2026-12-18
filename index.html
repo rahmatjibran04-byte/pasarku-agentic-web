@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PasarKu — Satu Pesan, Tiga Warung</title>
-<meta name="description" content="PasarKu merangkai satu pesan belanja ke tiga warung Pekanbaru — sayur, roti, dan kurir — dengan persetujuan Anda di tiap langkah.">
-<meta name="theme-color" content="#5b21b6">
+<meta name="theme-color" content="#0b6b4b">
+<title>PasarKu — Belanja lokal, beres dalam satu pesan</title>
+<meta name="description" content="Belanja sayur, roti, dan atur pengiriman dalam satu percakapan. PasarKu menghubungkan warung lokal Pekanbaru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/zero-key-ui.js"></script>
@@ -13,115 +16,135 @@
 </head>
 <body>
 <a class="skip-link" href="#peers-heading">Lewati ke daftar warung</a>
+
+<nav class="topbar" aria-label="Navigasi utama">
+  <a class="brand" href="#" aria-label="PasarKu, beranda">
+    <span class="brand-mark" aria-hidden="true">P</span>
+    <span>pasar<span>ku</span><small>Belanja lokal, lebih praktis</small></span>
+  </a>
+  <div class="topbar-links">
+    <a href="#peers-heading">Warung mitra</a>
+    <a href="#cart-heading">Keranjang</a>
+    <a href="#assistant-heading">Asisten AI</a>
+  </div>
+  <a class="topbar-cta" href="#order-heading">Mulai belanja <span aria-hidden="true">↗</span></a>
+</nav>
+
 <header>
-<p class="hero-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.6 9.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5 9Z"/><path d="M8.5 9 12 3.5 15.5 9"/><path d="M9.5 13v3M14.5 13v3"/></svg>Pasar lokal Pekanbaru · 3 warung, 1 pesan</p>
-<h1>PasarKu</h1>
-<p>Satu pesan belanja, tiga warung: sayur, roti, dan kurir — diurus agen-agen mereka di browser Anda sendiri.</p>
-<p class="hero-actions">
-<a class="hero-cta hero-cta-primary" href="#assistant"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>Tulis pesan belanja</a>
-<a class="hero-cta hero-cta-secondary" href="#zero-key-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5v-7Z"/></svg>Coba demo tanpa key</a>
-</p>
-<p id="hub-facts"></p>
-<ol class="hero-steps" aria-label="Cara kerja PasarKu">
-<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg></span><span class="hero-step-text"><strong>1. Tulis satu pesan</strong>Sebutkan sayur, roti, alamat, dan jam antar dalam satu kalimat.</span></li>
-<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 6 0 2.5 2.5 0 0 0 5 0"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg></span><span class="hero-step-text"><strong>2. Tiga warung bekerja</strong>Agen sayur, roti, dan kurir mengecek stok, harga, dan ongkir.</span></li>
-<li><span class="hero-step-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg></span><span class="hero-step-text"><strong>3. Anda setujui, kurir antar</strong>Tidak ada yang jalan tanpa persetujuan Anda di tiap langkah.</span></li>
-</ol>
+  <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+  <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-badge"><span class="status-dot" aria-hidden="true"></span> Belanja lokal Pekanbaru · 3 mitra dalam 1 tempat</p>
+    <p class="hero-eyebrow">WAKTUNYA BELANJA TANPA RIBET</p>
+    <h1>Pasar dekat.<br><span>Urusan beres.</span></h1>
+    <p class="hero-description">Sayur segar, roti favorit, sampai urusan antar. Cukup ceritakan kebutuhanmu, PasarKu bantu merangkainya dalam satu pesanan.</p>
+    <div class="hero-actions">
+      <a class="hero-cta hero-cta-primary" href="#assistant"><span aria-hidden="true">✳</span> Mulai pesan sekarang</a>
+      <a class="hero-cta hero-cta-secondary" href="#peers-heading">Jelajahi warung <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="hero-microcopy"><span aria-hidden="true">✓</span> Harga dan ongkir ditampilkan sebelum kamu menyetujui pesanan.</p>
+    <p id="hub-facts"></p>
+  </div>
+  <div class="hero-visual" aria-label="Ilustrasi belanja dan pengiriman PasarKu">
+    <div class="hero-visual-glow"></div>
+    <div class="hero-basket" aria-hidden="true">
+      <span class="basket-produce produce-tomato">🍅</span>
+      <span class="basket-produce produce-carrot">🥕</span>
+      <span class="basket-produce produce-leaf">🥬</span>
+      <span class="basket-produce produce-bread">🥖</span>
+      <div class="basket-body"><span>Belanjaanmu</span><strong>Siap diantar!</strong></div>
+    </div>
+    <div class="float-card float-card-top"><span class="float-icon">🛍️</span><span><strong>3 mitra lokal</strong><small>Dalam satu pesanan</small></span></div>
+    <div class="float-card float-card-bottom"><span class="float-icon">🛵</span><span><strong>Antar lebih praktis</strong><small>Atur zona & waktu tujuan</small></span></div>
+    <div class="hero-stamp">DARI<br>LOKAL<br><span>♡</span></div>
+  </div>
+  <ol class="hero-steps" aria-label="Cara kerja PasarKu">
+    <li><span class="hero-step-icon">✍️</span><span class="hero-step-text"><strong>1. Ceritakan kebutuhanmu</strong>Tulis daftar belanja dalam satu pesan.</span></li>
+    <li><span class="hero-step-icon">🏪</span><span class="hero-step-text"><strong>2. Mitra menyiapkan</strong>Agen mitra membantu cek katalog dan ongkir.</span></li>
+    <li><span class="hero-step-icon">🛵</span><span class="hero-step-text"><strong>3. Tinjau lalu setujui</strong>Kamu tetap memegang kendali pesanan.</span></li>
+  </ol>
 </header>
 
 <main>
-<section aria-labelledby="peers-heading">
-<p class="section-kicker">Warung mitra</p>
-<h2 id="peers-heading">Tiga warung yang melayani Anda</h2>
-<p>Warung-warung ini independen — masing-masing punya situs dan agen sendiri. PasarKu hanya merangkai pesanan Anda.</p>
-<div id="peers-list"></div>
+<section class="section-peers" aria-labelledby="peers-heading">
+  <div class="section-heading">
+    <div><p class="section-kicker">KENALAN DENGAN MITRA KAMI</p><h2 id="peers-heading">Kebutuhan harian, satu tempat.</h2></div>
+    <p>Warung lokal pilihan untuk melengkapi hari-harimu. Setiap mitra punya layanan dan agen sendiri.</p>
+  </div>
+  <div id="peers-list"></div>
 </section>
 
-<section aria-labelledby="cart-heading">
-<p class="section-kicker">Keranjang gabungan</p>
-<h2 id="cart-heading">Keranjang gabungan (<span id="cart-count">0</span> barang)</h2>
-<div id="cart-list"></div>
-<p>Total belanja: <strong id="cart-total">Rp0</strong></p>
-<p id="cart-version">Versi keranjang: 0</p>
-<p id="cart-note" hidden></p>
+<section class="section-cart" aria-labelledby="cart-heading">
+  <div class="section-heading">
+    <div><p class="section-kicker">RINGKASAN BELANJA</p><h2 id="cart-heading">Keranjang gabungan <span class="cart-count-pill"><span id="cart-count">0</span> barang</span></h2></div>
+    <p>Semua pilihan dari mitra terkumpul di sini.</p>
+  </div>
+  <div id="cart-list"></div>
+  <div class="cart-total-row"><span>Total belanja</span><strong id="cart-total">Rp0</strong></div>
+  <p id="cart-version">Versi keranjang: 0</p>
+  <p id="cart-note" hidden></p>
 </section>
 
 <section id="delivery-quote-panel" aria-labelledby="delivery-quote-heading" hidden>
-<h2 id="delivery-quote-heading">Ongkir</h2>
-<p id="delivery-quote-text"></p>
+  <p class="section-kicker">ESTIMASI PENGIRIMAN</p><h2 id="delivery-quote-heading">Ongkir</h2><p id="delivery-quote-text"></p>
 </section>
 
-<section aria-labelledby="order-heading">
-<p class="section-kicker">Checkout</p>
-<h2 id="order-heading">Pesan gabungan + antar</h2>
-<form id="order-form">
-<label>Nama pemesan
-<input id="order-name" name="customerName" type="text" maxlength="80" required>
-</label>
-<label>Alamat tujuan
-<input id="order-address" name="address" type="text" maxlength="200" required>
-</label>
-<label>Zona tujuan
-<select id="order-zone" name="deliveryZone" required></select>
-</label>
-<label>Jam antar (08:00–20:00 WIB)
-<input id="order-time" name="deliveryTime" type="time" min="08:00" max="20:00" required>
-</label>
-<label><input id="order-express" name="express" type="checkbox"> Antar ekspres (kurang dari 1 jam, tambah Rp5.000)</label>
-<label>Catatan (opsional)
-<input id="order-note" name="note" type="text" maxlength="200">
-</label>
-<button type="submit">Buat pesanan</button>
-</form>
-<p id="page-message" role="status"></p>
+<section class="section-checkout" aria-labelledby="order-heading">
+  <div class="section-heading">
+    <div><p class="section-kicker">TINGGAL SELANGKAH LAGI</p><h2 id="order-heading">Mau diantar ke mana?</h2></div>
+    <p>Isi detail tujuan dan waktu. Periksa kembali sebelum membuat pesanan.</p>
+  </div>
+  <form id="order-form">
+    <label>Nama pemesan<input id="order-name" name="customerName" type="text" maxlength="80" placeholder="Nama lengkap" required></label>
+    <label>Alamat tujuan<input id="order-address" name="address" type="text" maxlength="200" placeholder="Nama jalan, nomor rumah, patokan" required></label>
+    <label>Zona tujuan<select id="order-zone" name="deliveryZone" required></select></label>
+    <label>Jam antar (08:00–20:00 WIB)<input id="order-time" name="deliveryTime" type="time" min="08:00" max="20:00" required></label>
+    <label><input id="order-express" name="express" type="checkbox"> Antar ekspres (kurang dari 1 jam, tambah Rp5.000)</label>
+    <label>Catatan untuk kurir (opsional)<input id="order-note" name="note" type="text" maxlength="200" placeholder="Contoh: rumah pagar hitam"></label>
+    <button type="submit">Periksa & buat pesanan <span aria-hidden="true">→</span></button>
+  </form>
+  <p id="page-message" role="status"></p>
 </section>
 
-<section id="latest-order" aria-labelledby="latest-order-heading" hidden>
-<h2 id="latest-order-heading">Pesanan terakhir (receipt)</h2>
-<p id="latest-order-text"></p>
+<section id="latest-order" class="section-receipt" aria-labelledby="latest-order-heading" hidden>
+  <p class="section-kicker">PESANAN TERCATAT</p><h2 id="latest-order-heading">Pesanan terakhir</h2><p id="latest-order-text"></p>
 </section>
 
-<section aria-labelledby="zero-key-heading">
-<p class="section-kicker section-kicker-green">Tanpa key · tanpa jaringan</p>
-<h2 id="zero-key-heading">Demo tanpa key (deterministik)</h2>
-<p>Tidak punya key LLM? Demo ini tetap jalan: tanpa panggilan model, tanpa key, tanpa request jaringan. Ia memakai fungsi situs yang sama dengan asisten (harga, stok, ongkir), jadi angkanya sama persis.</p>
-<p><strong>Batas jujur:</strong> mode ini tidak menghubungi tiga situs peer — ia memakai salinan data publik mereka di halaman ini. Panggilan peer sungguhan butuh asisten ber-key dan persetujuan Anda di tiap kartu consent.</p>
-<label>Pesan belanja
-<input id="zero-key-message" type="text" size="80" value="Belanja mingguan: 2 kg wortel, 1 kg tomat, 2 loaf roti tawar putih, antar ke Jl. Samarinda No. 5 jam 4 sore, atas nama Budi Santoso.">
-</label>
-<button id="zero-key-run" type="button">Jalankan demo tanpa key</button>
-<ol id="zero-key-steps"></ol>
-<div id="zero-key-summary" hidden>
-<p id="zero-key-summary-text"></p>
-<button id="zero-key-confirm" type="button">Setuju &amp; buat pesanan</button>
-</div>
-<p id="zero-key-status" role="status"></p>
+<section class="section-demo" aria-labelledby="zero-key-heading">
+  <div class="demo-heading-icon" aria-hidden="true">✦</div>
+  <p class="section-kicker section-kicker-green">COBA DULU, TANPA API KEY</p>
+  <h2 id="zero-key-heading">Lihat cara PasarKu bekerja.</h2>
+  <p>Belum punya key AI? Tidak masalah. Jalankan demo lokal untuk melihat bagaimana satu pesan diubah menjadi ringkasan belanja, stok, dan ongkir.</p>
+  <p class="demo-honesty"><strong>Catatan demo:</strong> Mode ini tidak menghubungi tiga situs mitra atau model AI. Data yang digunakan adalah salinan katalog demo di halaman ini. Pesanan hanya dibuat setelah kamu menekan tombol persetujuan.</p>
+  <label>Pesan belanja<input id="zero-key-message" type="text" value="Belanja mingguan: 2 kg wortel, 1 kg tomat, 2 loaf roti tawar putih, antar ke Jl. Samarinda No. 5 jam 4 sore, atas nama Budi Santoso."></label>
+  <button id="zero-key-run" type="button">Jalankan demo <span aria-hidden="true">↗</span></button>
+  <ol id="zero-key-steps"></ol>
+  <div id="zero-key-summary" hidden><p id="zero-key-summary-text"></p><button id="zero-key-confirm" type="button">Setuju & buat pesanan</button></div>
+  <p id="zero-key-status" role="status"></p>
 </section>
 
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-<p class="section-kicker">Asisten ber-key</p>
-<h2 id="assistant-heading">Tanya PasarKu</h2>
-<p>Tulis satu pesan belanja — sayur, roti, dan antar — dan agen-agen tiga warung akan mengurusnya, dengan persetujuan Anda di tiap langkah.</p>
-<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-<div id="agent-app">
-<div data-ns-slot="header"></div>
-<div class="assistant-panels">
-<div data-ns-slot="chat"></div>
-<div data-ns-slot="agents"></div>
-</div>
-<div data-ns-slot="settings"></div>
-</div>
+<section id="assistant" class="assistant section-assistant" aria-labelledby="assistant-heading">
+  <div class="assistant-intro">
+    <p class="section-kicker">BELANJA LEWAT PERCAKAPAN</p>
+    <h2 id="assistant-heading">Halo! Mau belanja apa hari ini?</h2>
+    <p>Tulis kebutuhanmu dengan bahasa sehari-hari. Asisten PasarKu akan membantu menghubungkanmu dengan agen mitra.</p>
+  </div>
+  <p class="assistant-note">Privasi & kendali: pesan dan data halaman akan dikirim ke penyedia LLM yang kamu pilih di pengaturan. Setiap tindakan penting tetap membutuhkan persetujuanmu.</p>
+  <p id="assistant-status" role="status">Menghubungkan asisten… Jika tidak berhasil, kamu tetap bisa memakai formulir dan demo di halaman ini.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
 </section>
 </main>
 
 <footer>
-<ul class="trust-row" aria-label="Jaminan PasarKu">
-<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.5v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10v-5L12 3Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Persetujuan Anda di tiap langkah</li>
-<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Harga &amp; ongkir terlihat sebelum setuju</li>
-<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M17 6l3 3M14 9l2.5 2.5"/></svg>Demo tetap jalan tanpa key</li>
-</ul>
-<p>Data katalog dan tarif di halaman ini adalah data fiktif untuk demo PasarKu (harga pasar Pekanbaru yang realistis, bukan data toko sungguhan). Lihat <a href="README.md">README</a> repo.</p>
+  <div class="footer-brand"><span class="brand-mark" aria-hidden="true">P</span><strong>PasarKu</strong><span>Belanja lokal, lebih praktis.</span></div>
+  <ul class="trust-row" aria-label="Jaminan PasarKu">
+    <li>✓ Persetujuan di setiap langkah</li><li>✓ Harga & ongkir terlihat sebelum setuju</li><li>✓ Demo lokal tanpa API key</li>
+  </ul>
+  <p>PasarKu adalah demo penghubung warung lokal. Data katalog dan tarif pada halaman ini bersifat fiktif untuk demonstrasi, bukan penawaran toko sungguhan. Pelajari <a href="README.md">dokumentasi proyek</a>.</p>
 </footer>
 </body>
 </html>

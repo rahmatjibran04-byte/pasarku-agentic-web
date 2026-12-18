@@ -1132,7 +1132,7 @@ class AgentifiedSiteTest {
     assert.equal(definition.effect, "irreversible");
     assert.equal(definition.availability, "bridge");
     assert.equal(definition.confirmsInWindow, true);
-    assert.deepEqual(definition.callerOrigins, ["http://127.0.0.1:8080"]);
+    assert.deepEqual(definition.callerOrigins, ["https://rahmatjibran04-byte.github.io"]);
     assert.ok(!definition.callerOrigins.includes("*"));
     assert.ok(definition.description.includes("never ask for them"));
     const checked = OrderWindow.checkItems([

@@ -17,6 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: cognizant-ai-labs/agentic-web
+          ref: 6f1c8e167bf0
           path: spec-repo
 
       - name: Use Node.js 24
